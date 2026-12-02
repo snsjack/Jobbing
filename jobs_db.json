@@ -11,7 +11,7 @@
     "drive_hours": 0.1,
     "sponsorship": "unknown",
     "posted": "2026-01-13",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-06-11"
@@ -28,7 +28,7 @@
     "drive_hours": 0.1,
     "sponsorship": "unknown",
     "posted": "2026-05-22",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-06-11"
@@ -130,7 +130,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-04-24",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-06-11"
@@ -147,7 +147,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-04-18",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-06-11"
@@ -164,7 +164,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-05-31",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-06-11"
@@ -181,7 +181,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-03-06",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-06-11"
@@ -249,7 +249,7 @@
     "drive_hours": 2.8,
     "sponsorship": "unknown",
     "posted": "2026-01-13",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-06-11"
@@ -266,7 +266,7 @@
     "drive_hours": 2.9,
     "sponsorship": "unknown",
     "posted": "2025-08-28",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-06-11"
@@ -385,7 +385,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-07-30",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-07-29"
@@ -436,7 +436,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-08-09",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-08-08"
@@ -555,7 +555,7 @@
     "drive_hours": 0.7,
     "sponsorship": "unknown",
     "posted": "2026-08-16",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-08-16"
@@ -572,7 +572,7 @@
     "drive_hours": 0.1,
     "sponsorship": "unknown",
     "posted": "2026-08-16",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-08-17"
@@ -606,27 +606,10 @@
     "drive_hours": 0.4,
     "sponsorship": "unknown",
     "posted": "2026-08-21",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-08-20"
-  },
-  "sydney|adzuna:5851866053": {
-    "uid": "adzuna:5851866053",
-    "source": "Adzuna (AU)",
-    "title": "Early Childhood Teacher | Community Kids Parkes",
-    "company": "G8 Education",
-    "location": "Dubbo Area, Dubbo Region",
-    "url": "https://www.adzuna.com.au/details/5851866053?utm_medium=api&utm_source=42100c80",
-    "description": "Nurturing the greatness in every child - and in you. About Us When you join G8 Education you will immerse yourself in our intensive and supportive Early Childhood Teacher First Steps induction program. 3 months of continued support and training allowing time off the floor to coll",
-    "distance_km": 267.7,
-    "drive_hours": 4.1,
-    "sponsorship": "unknown",
-    "posted": "2026-08-22",
-    "last_seen": "2026-10-17",
-    "profile_id": "sydney",
-    "profile_label": "Sydney · Schofields",
-    "date_added": "2026-08-25"
   },
   "sydney|adzuna:5856583387": {
     "uid": "adzuna:5856583387",
@@ -678,23 +661,6 @@
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-08-28"
-  },
-  "sydney|adzuna:5869772983": {
-    "uid": "adzuna:5869772983",
-    "source": "Adzuna (AU)",
-    "title": "ECT - Multiple Locations",
-    "company": "Montessori Academy",
-    "location": "The Rocks, Sydney",
-    "url": "https://www.adzuna.com.au/details/5869772983?utm_medium=api&utm_source=42100c80",
-    "description": "Education & Child Care Childcare Sydney Permanent / Full Time 2/9/2026 Montessori experience not essential - training provided Staff discounts and perks Supportive management team The Company Established in 2000, Montessori Academy is Australia's leading and largest provider of M",
-    "distance_km": 35.4,
-    "drive_hours": 0.5,
-    "sponsorship": "unknown",
-    "posted": "2026-09-04",
-    "last_seen": "2026-10-17",
-    "profile_id": "sydney",
-    "profile_label": "Sydney · Schofields",
-    "date_added": "2026-09-04"
   },
   "sydney|adzuna:5862251416": {
     "uid": "adzuna:5862251416",
@@ -781,23 +747,6 @@
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-09-04"
   },
-  "sydney|adzuna:5870280929": {
-    "uid": "adzuna:5870280929",
-    "source": "Adzuna (AU)",
-    "title": "Early Childhood Teacher (ECT) / Responsible Person",
-    "company": "Just for Kids Preschool and Long Day Care Centre",
-    "location": "Epping, Ryde Area",
-    "url": "https://www.adzuna.com.au/details/5870280929?utm_medium=api&utm_source=42100c80",
-    "description": "Early Childhood Teacher (ECT) / Responsible Person – An exciting opportunity to join the team of Just For Kids Preschool & Long Daycare Centre. Just For Kids has been providing quality early childhood education and care for over 20 years . We are looking for an experienced and pa",
-    "distance_km": 20.4,
-    "drive_hours": 0.3,
-    "sponsorship": "unknown",
-    "posted": "2026-09-04",
-    "last_seen": "2026-10-17",
-    "profile_id": "sydney",
-    "profile_label": "Sydney · Schofields",
-    "date_added": "2026-09-05"
-  },
   "sydney|adzuna:5871214209": {
     "uid": "adzuna:5871214209",
     "source": "Adzuna (AU)",
@@ -827,7 +776,7 @@
     "drive_hours": 0.1,
     "sponsorship": "unknown",
     "posted": "2026-09-04",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-09-07"
@@ -878,7 +827,7 @@
     "drive_hours": 0.5,
     "sponsorship": "unknown",
     "posted": "2026-09-07",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-09-07"
@@ -895,7 +844,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-09-04",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-09-07"
@@ -1031,7 +980,7 @@
     "drive_hours": 1.2,
     "sponsorship": "unknown",
     "posted": "2026-07-22",
-    "last_seen": "2026-11-30",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-09-09"
@@ -1116,7 +1065,7 @@
     "drive_hours": 3.7,
     "sponsorship": "unknown",
     "posted": "2026-06-28",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-09-10"
@@ -1150,7 +1099,7 @@
     "drive_hours": 0.5,
     "sponsorship": "unknown",
     "posted": "2026-09-05",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-09-11"
@@ -2986,7 +2935,7 @@
     "drive_hours": 0.1,
     "sponsorship": "unknown",
     "posted": "2026-09-30",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-01"
@@ -3003,7 +2952,7 @@
     "drive_hours": 0.1,
     "sponsorship": "unknown",
     "posted": "2026-09-30",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-01"
@@ -3173,7 +3122,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-09-30",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-01"
@@ -3190,7 +3139,7 @@
     "drive_hours": 0.7,
     "sponsorship": "unknown",
     "posted": "2026-09-30",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-01"
@@ -3360,7 +3309,7 @@
     "drive_hours": 1.8,
     "sponsorship": "unknown",
     "posted": "2026-09-30",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-01"
@@ -3598,7 +3547,7 @@
     "drive_hours": 1.8,
     "sponsorship": "unknown",
     "posted": "2026-09-30",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-02"
@@ -3649,7 +3598,7 @@
     "drive_hours": 0.4,
     "sponsorship": "unknown",
     "posted": "2026-10-02",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-03"
@@ -3836,7 +3785,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-10-04",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-03"
@@ -3870,7 +3819,7 @@
     "drive_hours": 0.7,
     "sponsorship": "unknown",
     "posted": "2026-10-03",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-03"
@@ -3904,7 +3853,7 @@
     "drive_hours": 0.7,
     "sponsorship": "unknown",
     "posted": "2026-09-30",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-04"
@@ -3938,7 +3887,7 @@
     "drive_hours": 0.4,
     "sponsorship": "unknown",
     "posted": "2026-10-05",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-06"
@@ -3956,23 +3905,6 @@
     "sponsorship": "unknown",
     "posted": "2026-09-28",
     "last_seen": "2026-11-27",
-    "profile_id": "sydney",
-    "profile_label": "Sydney · Schofields",
-    "date_added": "2026-10-06"
-  },
-  "sydney|adzuna:5900303850": {
-    "uid": "adzuna:5900303850",
-    "source": "Adzuna (AU)",
-    "title": "Child Wellbeing Partner",
-    "company": "BFS Children's Services",
-    "location": "Wollongong Area, Illawarra",
-    "url": "https://www.adzuna.com.au/land/ad/5900303850?se=AFa0anzK8RGTJJx2JR9yIg&utm_medium=api&utm_source=42100c80&v=656D9661AA5E6D0DBC884AEA2A85A7FA55DE8273",
-    "description": "Child Wellbeing Partner Permanent, full-time | Wollongong Head Office BFS Children's Services is a values-led, not-for-profit organisation committed to enriching the lives of children and families through high-quality education and community programs. Guided by our values of Safe",
-    "distance_km": 77.2,
-    "drive_hours": 1.2,
-    "sponsorship": "unknown",
-    "posted": "2026-09-27",
-    "last_seen": "2026-10-17",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-06"
@@ -4006,7 +3938,7 @@
     "drive_hours": 1.8,
     "sponsorship": "unknown",
     "posted": "2026-09-30",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-06"
@@ -4091,7 +4023,7 @@
     "drive_hours": 0.3,
     "sponsorship": "unknown",
     "posted": "2026-10-07",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-08"
@@ -4329,7 +4261,7 @@
     "drive_hours": 0.4,
     "sponsorship": "unknown",
     "posted": "2026-10-09",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-09"
@@ -4533,7 +4465,7 @@
     "drive_hours": 0.7,
     "sponsorship": "unknown",
     "posted": "2026-10-07",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-09"
@@ -4550,7 +4482,7 @@
     "drive_hours": 0.1,
     "sponsorship": "unknown",
     "posted": "2026-10-10",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-10"
@@ -4601,7 +4533,7 @@
     "drive_hours": 0.2,
     "sponsorship": "unknown",
     "posted": "2026-10-09",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-10"
@@ -4669,7 +4601,7 @@
     "drive_hours": 0.4,
     "sponsorship": "unknown",
     "posted": "2026-10-09",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-10"
@@ -4788,7 +4720,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-10-10",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-10"
@@ -4839,7 +4771,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-10-09",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-10"
@@ -4958,7 +4890,7 @@
     "drive_hours": 0.7,
     "sponsorship": "unknown",
     "posted": "2026-10-10",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-10"
@@ -5009,7 +4941,7 @@
     "drive_hours": 0.9,
     "sponsorship": "unknown",
     "posted": "2026-10-09",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-10"
@@ -5060,7 +4992,7 @@
     "drive_hours": 1.6,
     "sponsorship": "unknown",
     "posted": "2026-10-09",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-10"
@@ -5082,23 +5014,6 @@
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-10"
   },
-  "sydney|adzuna:5919982609": {
-    "uid": "adzuna:5919982609",
-    "source": "Adzuna (AU)",
-    "title": "Early Childhood Teacher",
-    "company": "G8 Education",
-    "location": "Newcastle Area, Newcastle Region",
-    "url": "https://www.adzuna.com.au/details/5919982609?utm_medium=api&utm_source=42100c80",
-    "description": "Nurturing the greatness in every child - and in you. About Us When you join G8 Education you will immerse yourself in our intensive and supportive Early Childhood Teacher First Steps induction program. 3 months of continued support and training allowing time off the floor to coll",
-    "distance_km": 118.9,
-    "drive_hours": 1.8,
-    "sponsorship": "unknown",
-    "posted": "2026-10-09",
-    "last_seen": "2026-10-17",
-    "profile_id": "sydney",
-    "profile_label": "Sydney · Schofields",
-    "date_added": "2026-10-10"
-  },
   "sydney|adzuna:5920024058": {
     "uid": "adzuna:5920024058",
     "source": "Adzuna (AU)",
@@ -5111,7 +5026,7 @@
     "drive_hours": 1.9,
     "sponsorship": "unknown",
     "posted": "2026-10-09",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-10"
@@ -5128,7 +5043,7 @@
     "drive_hours": 3.6,
     "sponsorship": "unknown",
     "posted": "2026-10-09",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-10"
@@ -5162,7 +5077,7 @@
     "drive_hours": 0.2,
     "sponsorship": "unknown",
     "posted": "2026-10-10",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-10"
@@ -5230,7 +5145,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-10-09",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-10"
@@ -5247,7 +5162,7 @@
     "drive_hours": 0.5,
     "sponsorship": "unknown",
     "posted": "2026-10-10",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-10"
@@ -5332,7 +5247,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-10-10",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-10"
@@ -5672,7 +5587,7 @@
     "drive_hours": 0.7,
     "sponsorship": "unknown",
     "posted": "2026-10-10",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-13"
@@ -5825,7 +5740,7 @@
     "drive_hours": 0.4,
     "sponsorship": "unknown",
     "posted": "2026-10-13",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-14"
@@ -5859,7 +5774,7 @@
     "drive_hours": 0.5,
     "sponsorship": "unknown",
     "posted": "2026-10-13",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-14"
@@ -5910,7 +5825,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-10-11",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-14"
@@ -5995,7 +5910,7 @@
     "drive_hours": 0.1,
     "sponsorship": "unknown",
     "posted": "2026-10-15",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-14"
@@ -6063,7 +5978,7 @@
     "drive_hours": 0.4,
     "sponsorship": "unknown",
     "posted": "2026-10-13",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-14"
@@ -6216,7 +6131,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-10-10",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-14"
@@ -6267,7 +6182,7 @@
     "drive_hours": 0.7,
     "sponsorship": "unknown",
     "posted": "2026-09-04",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-14"
@@ -6284,7 +6199,7 @@
     "drive_hours": 0.7,
     "sponsorship": "unknown",
     "posted": "2026-10-14",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-14"
@@ -6437,7 +6352,7 @@
     "drive_hours": 1.7,
     "sponsorship": "unknown",
     "posted": "2026-10-15",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-15"
@@ -6561,23 +6476,6 @@
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-16"
   },
-  "sydney|adzuna:5930022149": {
-    "uid": "adzuna:5930022149",
-    "source": "Adzuna (AU)",
-    "title": "Principal, Majura Primary School Full-time Permanent",
-    "company": "Education",
-    "location": "Canberra Region, Australian Capital Territory",
-    "url": "https://www.adzuna.com.au/details/5930022149?utm_medium=api&utm_source=42100c80",
-    "description": "Closes: 26 October 2026 Classification: School Leader A 1 Salary: $195,885 plus superannuation Position No: 01812 Directorate: Education Advertised (Gazettal date): 12 October 2026 Contact Officer: Stephen Gwilliam on EDU.DSIOffice@act.gov.au or (02) 6205 8219 Details: Majura Pri",
-    "distance_km": 241.0,
-    "drive_hours": 3.7,
-    "sponsorship": "unknown",
-    "posted": "2026-10-16",
-    "last_seen": "2026-10-17",
-    "profile_id": "sydney",
-    "profile_label": "Sydney · Schofields",
-    "date_added": "2026-10-16"
-  },
   "sydney|adzuna:5928500076": {
     "uid": "adzuna:5928500076",
     "source": "Adzuna (AU)",
@@ -6590,7 +6488,7 @@
     "drive_hours": 3.8,
     "sponsorship": "unknown",
     "posted": "2026-10-15",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-16"
@@ -6693,23 +6591,6 @@
     "sponsorship": "unknown",
     "posted": "2026-10-16",
     "last_seen": "2026-10-21",
-    "profile_id": "sydney",
-    "profile_label": "Sydney · Schofields",
-    "date_added": "2026-10-17"
-  },
-  "sydney|adzuna:5931500614": {
-    "uid": "adzuna:5931500614",
-    "source": "Adzuna (AU)",
-    "title": "Lead Educator",
-    "company": "G8 Education",
-    "location": "Sydney, Sydney Region",
-    "url": "https://www.adzuna.com.au/details/5931500614?utm_medium=api&utm_source=42100c80",
-    "description": "Nurturing the greatness in every child - and in you. The Opportunity Are you an experienced Diploma qualified Educator looking to join a phenomenal team of exceptional, qualified Early Childhood professionals and be supported and encouraged to excel and further develop your Early",
-    "distance_km": 36.2,
-    "drive_hours": 0.6,
-    "sponsorship": "unknown",
-    "posted": "2026-10-17",
-    "last_seen": "2026-10-17",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-17"
@@ -6896,7 +6777,7 @@
     "drive_hours": 0.5,
     "sponsorship": "unknown",
     "posted": "2026-08-21",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-20"
@@ -6930,7 +6811,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-10-10",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-20"
@@ -7151,7 +7032,7 @@
     "drive_hours": 1.6,
     "sponsorship": "unknown",
     "posted": "2026-10-22",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-21"
@@ -7253,7 +7134,7 @@
     "drive_hours": 0.5,
     "sponsorship": "unknown",
     "posted": "2026-10-12",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-22"
@@ -7389,7 +7270,7 @@
     "drive_hours": 1.6,
     "sponsorship": "unknown",
     "posted": "2026-10-22",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-22"
@@ -7576,7 +7457,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-10-23",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-23"
@@ -7763,7 +7644,7 @@
     "drive_hours": 0.7,
     "sponsorship": "unknown",
     "posted": "2026-10-25",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-24"
@@ -8120,7 +8001,7 @@
     "drive_hours": 0.3,
     "sponsorship": "unknown",
     "posted": "2026-10-28",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-29"
@@ -8528,7 +8409,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-10-28",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-30"
@@ -8715,7 +8596,7 @@
     "drive_hours": 1.2,
     "sponsorship": "unknown",
     "posted": "2026-10-31",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-10-31"
@@ -8987,7 +8868,7 @@
     "drive_hours": 0.5,
     "sponsorship": "unknown",
     "posted": "2026-10-23",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-03"
@@ -9140,7 +9021,7 @@
     "drive_hours": 0.9,
     "sponsorship": "unknown",
     "posted": "2026-10-03",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-03"
@@ -9225,7 +9106,7 @@
     "drive_hours": 2.2,
     "sponsorship": "unknown",
     "posted": "2026-10-10",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-03"
@@ -9361,7 +9242,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-04",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-04"
@@ -9412,7 +9293,7 @@
     "drive_hours": 0.4,
     "sponsorship": "unknown",
     "posted": "2026-11-04",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-05"
@@ -9446,7 +9327,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-04",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-05"
@@ -9463,7 +9344,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-04",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-05"
@@ -9480,7 +9361,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-04",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-05"
@@ -9565,7 +9446,7 @@
     "drive_hours": 1.2,
     "sponsorship": "unknown",
     "posted": "2026-11-04",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-05"
@@ -9582,7 +9463,7 @@
     "drive_hours": 1.2,
     "sponsorship": "unknown",
     "posted": "2026-11-04",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-05"
@@ -10228,7 +10109,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-04",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-06"
@@ -10313,7 +10194,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-06",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-06"
@@ -10687,7 +10568,7 @@
     "drive_hours": 2.2,
     "sponsorship": "unknown",
     "posted": "2026-11-06",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-06"
@@ -10806,7 +10687,7 @@
     "drive_hours": 0.4,
     "sponsorship": "unknown",
     "posted": "2026-11-06",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-07"
@@ -10857,7 +10738,7 @@
     "drive_hours": 0.5,
     "sponsorship": "unknown",
     "posted": "2026-11-07",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-07"
@@ -11146,7 +11027,7 @@
     "drive_hours": 0.4,
     "sponsorship": "unknown",
     "posted": "2026-11-08",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-08"
@@ -11180,7 +11061,7 @@
     "drive_hours": 0.5,
     "sponsorship": "unknown",
     "posted": "2026-11-08",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-08"
@@ -11231,7 +11112,7 @@
     "drive_hours": 0.5,
     "sponsorship": "unknown",
     "posted": "2026-11-06",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-08"
@@ -11333,7 +11214,7 @@
     "drive_hours": 0.8,
     "sponsorship": "unknown",
     "posted": "2026-11-08",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-08"
@@ -11350,7 +11231,7 @@
     "drive_hours": 0.9,
     "sponsorship": "unknown",
     "posted": "2026-11-07",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-08"
@@ -11418,7 +11299,7 @@
     "drive_hours": 1.8,
     "sponsorship": "unknown",
     "posted": "2026-11-07",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-08"
@@ -11452,7 +11333,7 @@
     "drive_hours": 2.2,
     "sponsorship": "unknown",
     "posted": "2026-11-08",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-08"
@@ -11469,7 +11350,7 @@
     "drive_hours": 3.7,
     "sponsorship": "unknown",
     "posted": "2026-11-06",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-08"
@@ -11486,7 +11367,7 @@
     "drive_hours": 0.3,
     "sponsorship": "unknown",
     "posted": "2026-11-07",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-09"
@@ -11537,7 +11418,7 @@
     "drive_hours": 0.5,
     "sponsorship": "unknown",
     "posted": "2026-11-08",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-09"
@@ -11554,7 +11435,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-07",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-09"
@@ -11588,7 +11469,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-08",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-09"
@@ -11622,7 +11503,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-09",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-09"
@@ -11792,7 +11673,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-09",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-10"
@@ -11928,7 +11809,7 @@
     "drive_hours": 0.3,
     "sponsorship": "unknown",
     "posted": "2026-11-11",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-11"
@@ -12183,7 +12064,7 @@
     "drive_hours": 0.1,
     "sponsorship": "unknown",
     "posted": "2026-11-09",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-12"
@@ -12217,7 +12098,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-12",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-12"
@@ -12234,7 +12115,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-12",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-12"
@@ -12370,7 +12251,7 @@
     "drive_hours": 0.0,
     "sponsorship": "unknown",
     "posted": "2026-11-12",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-13"
@@ -12387,7 +12268,7 @@
     "drive_hours": 0.1,
     "sponsorship": "unknown",
     "posted": "2026-11-12",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-13"
@@ -12404,7 +12285,7 @@
     "drive_hours": 0.1,
     "sponsorship": "unknown",
     "posted": "2026-11-11",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-13"
@@ -12489,7 +12370,7 @@
     "drive_hours": 0.3,
     "sponsorship": "unknown",
     "posted": "2026-11-12",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-13"
@@ -12540,7 +12421,7 @@
     "drive_hours": 0.5,
     "sponsorship": "unknown",
     "posted": "2026-11-13",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-13"
@@ -12625,7 +12506,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-12",
-    "last_seen": "2026-11-30",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-13"
@@ -12642,7 +12523,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-12",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-13"
@@ -12659,7 +12540,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-12",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-13"
@@ -12693,7 +12574,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-13",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-13"
@@ -12863,7 +12744,7 @@
     "drive_hours": 0.0,
     "sponsorship": "unknown",
     "posted": "2026-11-13",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-14"
@@ -12897,7 +12778,7 @@
     "drive_hours": 0.3,
     "sponsorship": "unknown",
     "posted": "2026-11-10",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-14"
@@ -12931,7 +12812,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-14",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-14"
@@ -13033,7 +12914,7 @@
     "drive_hours": 1.8,
     "sponsorship": "unknown",
     "posted": "2026-11-14",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-14"
@@ -13067,7 +12948,7 @@
     "drive_hours": 0.0,
     "sponsorship": "unknown",
     "posted": "2026-11-14",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-15"
@@ -13084,7 +12965,7 @@
     "drive_hours": 0.1,
     "sponsorship": "unknown",
     "posted": "2026-11-15",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-15"
@@ -13126,16 +13007,16 @@
   "sydney|adzuna:5964639349": {
     "uid": "adzuna:5964639349",
     "source": "Adzuna (AU)",
-    "title": "Operations Manager",
+    "title": "Construction Manager",
     "company": "Verve Partners",
     "location": "Newcastle Area, Newcastle Region",
     "url": "https://www.adzuna.com.au/details/5964639349?utm_medium=api&utm_source=42100c80",
-    "description": "Verve Partners is seeking an experienced Operations Manager to lead construction delivery for a commercial builder expanding its geographical reach and pursuing larger, more complex projects. Historically delivering projects up to $10 million, the business is now securing and neg",
+    "description": "Verve Partners is seeking an experienced Construction Manager to lead construction delivery for a commercial builder expanding its geographical reach and pursuing larger, more complex projects. Historically delivering projects up to $10 million, the business is now securing and n",
     "distance_km": 118.9,
     "drive_hours": 1.8,
     "sponsorship": "unknown",
     "posted": "2026-11-14",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-15"
@@ -13186,7 +13067,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-15",
-    "last_seen": "2026-11-30",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-16"
@@ -13373,7 +13254,7 @@
     "drive_hours": 0.4,
     "sponsorship": "unknown",
     "posted": "2026-11-17",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-17"
@@ -13424,7 +13305,7 @@
     "drive_hours": 0.1,
     "sponsorship": "unknown",
     "posted": "2026-11-17",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -13441,7 +13322,7 @@
     "drive_hours": 0.1,
     "sponsorship": "unknown",
     "posted": "2026-11-15",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -13458,7 +13339,7 @@
     "drive_hours": 0.2,
     "sponsorship": "unknown",
     "posted": "2026-11-17",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -13475,7 +13356,7 @@
     "drive_hours": 0.2,
     "sponsorship": "unknown",
     "posted": "2026-11-18",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -13492,7 +13373,7 @@
     "drive_hours": 0.3,
     "sponsorship": "unknown",
     "posted": "2026-11-17",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -13543,7 +13424,7 @@
     "drive_hours": 0.4,
     "sponsorship": "unknown",
     "posted": "2026-11-17",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -13560,7 +13441,7 @@
     "drive_hours": 0.4,
     "sponsorship": "unknown",
     "posted": "2026-11-17",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -13577,7 +13458,7 @@
     "drive_hours": 0.4,
     "sponsorship": "unknown",
     "posted": "2026-10-10",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -13594,7 +13475,7 @@
     "drive_hours": 0.4,
     "sponsorship": "unknown",
     "posted": "2026-11-17",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -13628,7 +13509,7 @@
     "drive_hours": 0.5,
     "sponsorship": "unknown",
     "posted": "2026-11-18",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -13645,7 +13526,7 @@
     "drive_hours": 0.5,
     "sponsorship": "unknown",
     "posted": "2026-11-17",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -13662,7 +13543,7 @@
     "drive_hours": 0.5,
     "sponsorship": "unknown",
     "posted": "2026-11-18",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -13679,7 +13560,7 @@
     "drive_hours": 0.5,
     "sponsorship": "unknown",
     "posted": "2026-11-17",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -13696,7 +13577,7 @@
     "drive_hours": 0.5,
     "sponsorship": "unknown",
     "posted": "2026-11-17",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -13713,7 +13594,7 @@
     "drive_hours": 0.5,
     "sponsorship": "unknown",
     "posted": "2026-11-17",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -13730,7 +13611,7 @@
     "drive_hours": 0.5,
     "sponsorship": "unknown",
     "posted": "2026-11-18",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -13747,7 +13628,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-17",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -13764,7 +13645,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-17",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -13781,7 +13662,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-17",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -13798,7 +13679,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-10-10",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -13832,7 +13713,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-17",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -13849,7 +13730,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-17",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -13900,7 +13781,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-10-09",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -13917,7 +13798,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-17",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -13934,7 +13815,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-10-10",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -13951,7 +13832,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-10-09",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -13985,7 +13866,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-17",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -14002,7 +13883,7 @@
     "drive_hours": 0.7,
     "sponsorship": "unknown",
     "posted": "2026-11-17",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -14036,7 +13917,7 @@
     "drive_hours": 0.7,
     "sponsorship": "unknown",
     "posted": "2026-11-18",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -14053,7 +13934,7 @@
     "drive_hours": 0.7,
     "sponsorship": "unknown",
     "posted": "2026-11-18",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -14070,7 +13951,7 @@
     "drive_hours": 0.8,
     "sponsorship": "unknown",
     "posted": "2026-10-14",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -14087,7 +13968,7 @@
     "drive_hours": 0.9,
     "sponsorship": "unknown",
     "posted": "2026-11-17",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -14104,7 +13985,7 @@
     "drive_hours": 1.1,
     "sponsorship": "unknown",
     "posted": "2026-11-10",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -14121,7 +14002,7 @@
     "drive_hours": 1.1,
     "sponsorship": "unknown",
     "posted": "2026-11-18",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -14155,7 +14036,7 @@
     "drive_hours": 1.2,
     "sponsorship": "unknown",
     "posted": "2026-11-17",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -14172,7 +14053,7 @@
     "drive_hours": 1.5,
     "sponsorship": "unknown",
     "posted": "2026-10-10",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -14240,7 +14121,7 @@
     "drive_hours": 2.9,
     "sponsorship": "unknown",
     "posted": "2026-11-16",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -14274,7 +14155,7 @@
     "drive_hours": 3.7,
     "sponsorship": "unknown",
     "posted": "2026-10-13",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-18"
@@ -14325,7 +14206,7 @@
     "drive_hours": 0.4,
     "sponsorship": "unknown",
     "posted": "2026-11-18",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-19"
@@ -14342,7 +14223,7 @@
     "drive_hours": 0.4,
     "sponsorship": "unknown",
     "posted": "2026-11-18",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-19"
@@ -14359,7 +14240,7 @@
     "drive_hours": 0.4,
     "sponsorship": "unknown",
     "posted": "2026-11-18",
-    "last_seen": "2026-11-21",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-19"
@@ -14376,7 +14257,7 @@
     "drive_hours": 0.4,
     "sponsorship": "unknown",
     "posted": "2026-11-18",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-19"
@@ -14410,7 +14291,7 @@
     "drive_hours": 0.4,
     "sponsorship": "unknown",
     "posted": "2026-11-18",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-19"
@@ -14444,7 +14325,7 @@
     "drive_hours": 0.5,
     "sponsorship": "unknown",
     "posted": "2026-11-18",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-19"
@@ -14461,7 +14342,7 @@
     "drive_hours": 0.5,
     "sponsorship": "unknown",
     "posted": "2026-10-09",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-19"
@@ -14495,7 +14376,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-10-10",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-19"
@@ -14546,7 +14427,7 @@
     "drive_hours": 0.8,
     "sponsorship": "unknown",
     "posted": "2026-11-18",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-19"
@@ -14563,7 +14444,7 @@
     "drive_hours": 0.8,
     "sponsorship": "unknown",
     "posted": "2026-11-19",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-19"
@@ -14580,7 +14461,7 @@
     "drive_hours": 0.9,
     "sponsorship": "unknown",
     "posted": "2026-11-18",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-19"
@@ -14597,7 +14478,7 @@
     "drive_hours": 1.8,
     "sponsorship": "unknown",
     "posted": "2026-11-18",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-19"
@@ -14614,7 +14495,7 @@
     "drive_hours": 1.9,
     "sponsorship": "unknown",
     "posted": "2026-11-19",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-19"
@@ -14631,7 +14512,7 @@
     "drive_hours": 3.7,
     "sponsorship": "unknown",
     "posted": "2026-11-18",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-19"
@@ -14665,7 +14546,7 @@
     "drive_hours": 0.3,
     "sponsorship": "unknown",
     "posted": "2026-11-20",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-20"
@@ -14699,7 +14580,7 @@
     "drive_hours": 0.4,
     "sponsorship": "unknown",
     "posted": "2026-11-20",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-20"
@@ -14716,7 +14597,7 @@
     "drive_hours": 0.5,
     "sponsorship": "unknown",
     "posted": "2026-11-19",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-20"
@@ -14733,7 +14614,7 @@
     "drive_hours": 0.5,
     "sponsorship": "unknown",
     "posted": "2026-11-19",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-20"
@@ -14750,7 +14631,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-20",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-20"
@@ -14767,7 +14648,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-20",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-20"
@@ -14784,7 +14665,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-19",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-20"
@@ -14801,7 +14682,7 @@
     "drive_hours": 0.7,
     "sponsorship": "unknown",
     "posted": "2026-11-20",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-20"
@@ -14835,7 +14716,7 @@
     "drive_hours": 1.6,
     "sponsorship": "unknown",
     "posted": "2026-11-20",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-20"
@@ -14869,7 +14750,7 @@
     "drive_hours": 2.2,
     "sponsorship": "unknown",
     "posted": "2026-11-20",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-20"
@@ -14903,7 +14784,7 @@
     "drive_hours": 2.8,
     "sponsorship": "unknown",
     "posted": "2026-11-19",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-20"
@@ -14920,7 +14801,7 @@
     "drive_hours": 3.7,
     "sponsorship": "unknown",
     "posted": "2026-11-19",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-20"
@@ -14937,7 +14818,7 @@
     "drive_hours": 0.2,
     "sponsorship": "unknown",
     "posted": "2026-11-21",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-21"
@@ -14954,7 +14835,7 @@
     "drive_hours": 0.4,
     "sponsorship": "unknown",
     "posted": "2026-11-21",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-21"
@@ -14971,7 +14852,7 @@
     "drive_hours": 0.5,
     "sponsorship": "unknown",
     "posted": "2026-11-20",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-21"
@@ -14988,7 +14869,7 @@
     "drive_hours": 0.5,
     "sponsorship": "unknown",
     "posted": "2026-11-21",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-21"
@@ -15005,7 +14886,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-21",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-21"
@@ -15022,7 +14903,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-21",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-21"
@@ -15039,7 +14920,7 @@
     "drive_hours": 0.7,
     "sponsorship": "unknown",
     "posted": "2026-11-21",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-21"
@@ -15090,7 +14971,7 @@
     "drive_hours": 1.8,
     "sponsorship": "unknown",
     "posted": "2026-11-21",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-21"
@@ -15107,7 +14988,7 @@
     "drive_hours": 2.0,
     "sponsorship": "unknown",
     "posted": "2026-11-21",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-21"
@@ -15175,7 +15056,7 @@
     "drive_hours": 0.7,
     "sponsorship": "unknown",
     "posted": "2026-11-21",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-22"
@@ -15209,7 +15090,7 @@
     "drive_hours": 0.1,
     "sponsorship": "unknown",
     "posted": "2026-11-19",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-23"
@@ -15226,7 +15107,7 @@
     "drive_hours": 0.3,
     "sponsorship": "unknown",
     "posted": "2026-11-22",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-23"
@@ -15243,7 +15124,7 @@
     "drive_hours": 0.5,
     "sponsorship": "unknown",
     "posted": "2026-11-21",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-23"
@@ -15328,7 +15209,7 @@
     "drive_hours": 2.8,
     "sponsorship": "unknown",
     "posted": "2026-11-21",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-23"
@@ -15345,7 +15226,7 @@
     "drive_hours": 3.6,
     "sponsorship": "unknown",
     "posted": "2026-11-22",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-23"
@@ -15396,7 +15277,7 @@
     "drive_hours": 0.3,
     "sponsorship": "unknown",
     "posted": "2026-11-24",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-24"
@@ -15464,7 +15345,7 @@
     "drive_hours": 0.3,
     "sponsorship": "unknown",
     "posted": "2026-11-23",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-24"
@@ -15515,7 +15396,7 @@
     "drive_hours": 0.3,
     "sponsorship": "unknown",
     "posted": "2026-11-23",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-24"
@@ -15532,7 +15413,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-23",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-24"
@@ -15549,7 +15430,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-24",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-24"
@@ -15685,7 +15566,7 @@
     "drive_hours": 0.3,
     "sponsorship": "unknown",
     "posted": "2026-11-25",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-25"
@@ -15702,7 +15583,7 @@
     "drive_hours": 0.3,
     "sponsorship": "unknown",
     "posted": "2026-11-25",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-25"
@@ -15719,7 +15600,7 @@
     "drive_hours": 0.3,
     "sponsorship": "unknown",
     "posted": "2026-11-25",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-25"
@@ -15736,7 +15617,7 @@
     "drive_hours": 0.3,
     "sponsorship": "unknown",
     "posted": "2026-11-25",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-25"
@@ -15753,7 +15634,7 @@
     "drive_hours": 0.4,
     "sponsorship": "unknown",
     "posted": "2026-11-25",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-25"
@@ -15770,7 +15651,7 @@
     "drive_hours": 0.4,
     "sponsorship": "unknown",
     "posted": "2026-11-25",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-25"
@@ -15787,7 +15668,7 @@
     "drive_hours": 0.4,
     "sponsorship": "unknown",
     "posted": "2026-11-25",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-25"
@@ -15804,7 +15685,7 @@
     "drive_hours": 0.5,
     "sponsorship": "unknown",
     "posted": "2026-11-25",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-25"
@@ -15821,7 +15702,7 @@
     "drive_hours": 1.8,
     "sponsorship": "unknown",
     "posted": "2026-11-25",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-25"
@@ -15838,7 +15719,7 @@
     "drive_hours": 1.9,
     "sponsorship": "unknown",
     "posted": "2026-11-25",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-25"
@@ -15872,7 +15753,7 @@
     "drive_hours": 2.2,
     "sponsorship": "unknown",
     "posted": "2026-11-25",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-25"
@@ -15906,7 +15787,7 @@
     "drive_hours": 0.1,
     "sponsorship": "unknown",
     "posted": "2026-11-26",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-26"
@@ -15923,7 +15804,7 @@
     "drive_hours": 0.2,
     "sponsorship": "unknown",
     "posted": "2026-11-26",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-26"
@@ -15940,7 +15821,7 @@
     "drive_hours": 0.3,
     "sponsorship": "unknown",
     "posted": "2026-11-20",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-26"
@@ -15957,7 +15838,7 @@
     "drive_hours": 0.4,
     "sponsorship": "unknown",
     "posted": "2026-11-25",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-26"
@@ -15974,7 +15855,7 @@
     "drive_hours": 0.5,
     "sponsorship": "unknown",
     "posted": "2026-11-25",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-26"
@@ -16025,7 +15906,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-26",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-26"
@@ -16042,7 +15923,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-26",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-26"
@@ -16059,7 +15940,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-25",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-26"
@@ -16076,7 +15957,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-26",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-26"
@@ -16110,7 +15991,7 @@
     "drive_hours": 0.8,
     "sponsorship": "unknown",
     "posted": "2026-11-24",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-26"
@@ -16127,7 +16008,7 @@
     "drive_hours": 0.9,
     "sponsorship": "unknown",
     "posted": "2026-11-26",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-26"
@@ -16144,7 +16025,7 @@
     "drive_hours": 0.9,
     "sponsorship": "unknown",
     "posted": "2026-11-25",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-26"
@@ -16161,7 +16042,7 @@
     "drive_hours": 1.1,
     "sponsorship": "unknown",
     "posted": "2026-11-25",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-26"
@@ -16195,7 +16076,7 @@
     "drive_hours": 1.2,
     "sponsorship": "unknown",
     "posted": "2026-11-26",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-26"
@@ -16212,7 +16093,7 @@
     "drive_hours": 1.7,
     "sponsorship": "unknown",
     "posted": "2026-11-11",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-26"
@@ -16229,7 +16110,7 @@
     "drive_hours": 1.7,
     "sponsorship": "unknown",
     "posted": "2026-11-25",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-26"
@@ -16246,7 +16127,7 @@
     "drive_hours": 1.8,
     "sponsorship": "unknown",
     "posted": "2026-11-25",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-26"
@@ -16280,7 +16161,7 @@
     "drive_hours": 2.0,
     "sponsorship": "unknown",
     "posted": "2026-11-12",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-26"
@@ -16297,7 +16178,7 @@
     "drive_hours": 3.0,
     "sponsorship": "unknown",
     "posted": "2026-11-20",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-26"
@@ -16331,7 +16212,7 @@
     "drive_hours": 0.3,
     "sponsorship": "unknown",
     "posted": "2026-11-26",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-27"
@@ -16348,7 +16229,7 @@
     "drive_hours": 0.4,
     "sponsorship": "unknown",
     "posted": "2026-11-26",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-27"
@@ -16365,7 +16246,7 @@
     "drive_hours": 0.7,
     "sponsorship": "unknown",
     "posted": "2026-11-27",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-27"
@@ -16382,7 +16263,7 @@
     "drive_hours": 1.1,
     "sponsorship": "unknown",
     "posted": "2026-11-25",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-27"
@@ -16399,7 +16280,7 @@
     "drive_hours": 1.1,
     "sponsorship": "unknown",
     "posted": "2026-11-25",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-27"
@@ -16416,7 +16297,7 @@
     "drive_hours": 1.2,
     "sponsorship": "unknown",
     "posted": "2026-11-26",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-27"
@@ -16433,7 +16314,7 @@
     "drive_hours": 1.2,
     "sponsorship": "unknown",
     "posted": "2026-11-26",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-27"
@@ -16450,7 +16331,7 @@
     "drive_hours": 1.7,
     "sponsorship": "unknown",
     "posted": "2026-11-02",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-27"
@@ -16518,7 +16399,7 @@
     "drive_hours": 0.1,
     "sponsorship": "unknown",
     "posted": "2026-11-27",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-28"
@@ -16535,7 +16416,7 @@
     "drive_hours": 0.2,
     "sponsorship": "unknown",
     "posted": "2026-11-28",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-28"
@@ -16552,7 +16433,7 @@
     "drive_hours": 0.2,
     "sponsorship": "unknown",
     "posted": "2026-11-04",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-28"
@@ -16586,7 +16467,7 @@
     "drive_hours": 0.5,
     "sponsorship": "unknown",
     "posted": "2026-11-28",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-28"
@@ -16620,7 +16501,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-27",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-28"
@@ -16637,7 +16518,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-28",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-28"
@@ -16654,7 +16535,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-28",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-28"
@@ -16688,7 +16569,7 @@
     "drive_hours": 1.6,
     "sponsorship": "unknown",
     "posted": "2026-11-28",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-28"
@@ -16705,7 +16586,7 @@
     "drive_hours": 2.4,
     "sponsorship": "unknown",
     "posted": "2026-11-28",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-28"
@@ -16739,7 +16620,7 @@
     "drive_hours": 0.1,
     "sponsorship": "unknown",
     "posted": "2026-11-10",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-29"
@@ -16875,7 +16756,7 @@
     "drive_hours": 0.5,
     "sponsorship": "unknown",
     "posted": "2026-11-28",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-29"
@@ -16892,7 +16773,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-28",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-29"
@@ -16909,7 +16790,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-26",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-29"
@@ -16943,7 +16824,7 @@
     "drive_hours": 1.6,
     "sponsorship": "unknown",
     "posted": "2026-11-19",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-29"
@@ -16960,7 +16841,7 @@
     "drive_hours": 1.6,
     "sponsorship": "unknown",
     "posted": "2026-11-27",
-    "last_seen": "2026-11-29",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-29"
@@ -17028,7 +16909,7 @@
     "drive_hours": 2.8,
     "sponsorship": "unknown",
     "posted": "2026-11-27",
-    "last_seen": "2026-11-29",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-29"
@@ -17045,7 +16926,7 @@
     "drive_hours": 3.2,
     "sponsorship": "unknown",
     "posted": "2026-11-29",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-29"
@@ -17062,7 +16943,7 @@
     "drive_hours": 0.4,
     "sponsorship": "unknown",
     "posted": "2026-11-29",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-30"
@@ -17079,7 +16960,7 @@
     "drive_hours": 0.5,
     "sponsorship": "unknown",
     "posted": "2026-11-30",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-30"
@@ -17096,7 +16977,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-11-16",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-30"
@@ -17113,7 +16994,7 @@
     "drive_hours": 2.8,
     "sponsorship": "unknown",
     "posted": "2026-11-29",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-11-30"
@@ -17130,7 +17011,7 @@
     "drive_hours": 0.3,
     "sponsorship": "unknown",
     "posted": "2026-11-18",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-12-01"
@@ -17147,7 +17028,7 @@
     "drive_hours": 0.3,
     "sponsorship": "unknown",
     "posted": "2026-11-06",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-12-01"
@@ -17164,7 +17045,7 @@
     "drive_hours": 0.4,
     "sponsorship": "unknown",
     "posted": "2026-11-20",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-12-01"
@@ -17181,7 +17062,7 @@
     "drive_hours": 0.5,
     "sponsorship": "unknown",
     "posted": "2026-09-30",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-12-01"
@@ -17198,7 +17079,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-12-01",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-12-01"
@@ -17215,7 +17096,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-12-01",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-12-01"
@@ -17232,7 +17113,7 @@
     "drive_hours": 0.6,
     "sponsorship": "unknown",
     "posted": "2026-12-01",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-12-01"
@@ -17249,7 +17130,7 @@
     "drive_hours": 0.7,
     "sponsorship": "unknown",
     "posted": "2026-09-30",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-12-01"
@@ -17266,7 +17147,7 @@
     "drive_hours": 0.7,
     "sponsorship": "unknown",
     "posted": "2026-11-23",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-12-01"
@@ -17300,9 +17181,315 @@
     "drive_hours": 4.1,
     "sponsorship": "unknown",
     "posted": "2026-12-01",
-    "last_seen": "2026-12-01",
+    "last_seen": "2026-12-02",
     "profile_id": "sydney",
     "profile_label": "Sydney · Schofields",
     "date_added": "2026-12-01"
+  },
+  "sydney|adzuna:5984800854": {
+    "uid": "adzuna:5984800854",
+    "source": "Adzuna (AU)",
+    "title": "Early Childhood Teacher (ECT) Room Leader / Lead Educator",
+    "company": "Little Zaks",
+    "location": "Plumpton, Blacktown Area",
+    "url": "https://www.adzuna.com.au/details/5984800854?utm_medium=api&utm_source=42100c80",
+    "description": "Little Zak’s Academy is a privately owned, family-run organisation committed to providing high-quality early childhood education and care in a safe, welcoming, inclusive and nurturing environment. Our vision is to nurture every child in a safe, caring and responsive environment w",
+    "distance_km": 6.1,
+    "drive_hours": 0.1,
+    "sponsorship": "unknown",
+    "posted": "2026-12-02",
+    "last_seen": "2026-12-02",
+    "profile_id": "sydney",
+    "profile_label": "Sydney · Schofields",
+    "date_added": "2026-12-02"
+  },
+  "sydney|adzuna:5986358982": {
+    "uid": "adzuna:5986358982",
+    "source": "Adzuna (AU)",
+    "title": "Early Childhood Educators | Room Assistants & Room Leaders | Western Sydney",
+    "company": "Montessori Academy Pty Ltd",
+    "location": "Western Sydney, Sydney Region",
+    "url": "https://www.adzuna.com.au/details/5986358982?utm_medium=api&utm_source=42100c80",
+    "description": "FULL-TIME AND PART-TIME OPPORTUNITIES AVAILABLE The Company Established in 2000, Montessori Academy is Australia's leading provider of Montessori early childhood education for children under six years of age. We are a child safe organisation committed to providing children with a",
+    "distance_km": 7.3,
+    "drive_hours": 0.1,
+    "sponsorship": "unknown",
+    "posted": "2026-12-03",
+    "last_seen": "2026-12-02",
+    "profile_id": "sydney",
+    "profile_label": "Sydney · Schofields",
+    "date_added": "2026-12-02"
+  },
+  "sydney|adzuna:5984800857": {
+    "uid": "adzuna:5984800857",
+    "source": "Adzuna (AU)",
+    "title": "Early Childhood Inclusion Support Educator",
+    "company": "Little Zaks",
+    "location": "Cambridge Park, Penrith Area",
+    "url": "https://www.adzuna.com.au/details/5984800857?utm_medium=api&utm_source=42100c80",
+    "description": "Little Zak’s Academy is a privately owned, family-run organisation committed to providing high-quality early childhood education and care in a safe, welcoming, inclusive and nurturing environment. Our vision is to nurture every child in a safe, caring and responsive environment w",
+    "distance_km": 14.9,
+    "drive_hours": 0.2,
+    "sponsorship": "unknown",
+    "posted": "2026-12-02",
+    "last_seen": "2026-12-02",
+    "profile_id": "sydney",
+    "profile_label": "Sydney · Schofields",
+    "date_added": "2026-12-02"
+  },
+  "sydney|adzuna:5984899806": {
+    "uid": "adzuna:5984899806",
+    "source": "Adzuna (AU)",
+    "title": "Early Childhood Teacher (Part-Time)",
+    "company": "Rise & Shine Kindergarten",
+    "location": "Dundas, Parramatta Area",
+    "url": "https://www.adzuna.com.au/details/5984899806?utm_medium=api&utm_source=42100c80",
+    "description": "About Us: For over 11 years, Rise & Shine Kindergarten have set the benchmark for excellence in early childhood education. Proudly family-owned and operated, we understand that exceptional learning begins with the people who deliver it. That’s why our educators aren’t just employ",
+    "distance_km": 18.7,
+    "drive_hours": 0.3,
+    "sponsorship": "unknown",
+    "posted": "2026-12-02",
+    "last_seen": "2026-12-02",
+    "profile_id": "sydney",
+    "profile_label": "Sydney · Schofields",
+    "date_added": "2026-12-02"
+  },
+  "sydney|adzuna:5985154800": {
+    "uid": "adzuna:5985154800",
+    "source": "Adzuna (AU)",
+    "title": "Teacher Early Intervention - Bankstown South Infants School",
+    "company": "Teaching Service",
+    "location": "Sydney Region, New South Wales",
+    "url": "https://www.adzuna.com.au/details/5985154800?utm_medium=api&utm_source=42100c80",
+    "description": "Position Information Bankstown South Infants School is a vibrant school in Sydney’s south-west, catering for approximately 145 mainstream students from Kindergarten to Year 2, 40 Preschool children and up to 21 children with additional needs attending our Early Intervention class",
+    "distance_km": 21.7,
+    "drive_hours": 0.3,
+    "sponsorship": "unknown",
+    "posted": "2026-12-02",
+    "last_seen": "2026-12-02",
+    "profile_id": "sydney",
+    "profile_label": "Sydney · Schofields",
+    "date_added": "2026-12-02"
+  },
+  "sydney|adzuna:5985154816": {
+    "uid": "adzuna:5985154816",
+    "source": "Adzuna (AU)",
+    "title": "Teacher Librarian - Harrington Street Public School",
+    "company": "Teaching Service",
+    "location": "Sydney Region, New South Wales",
+    "url": "https://www.adzuna.com.au/details/5985154816?utm_medium=api&utm_source=42100c80",
+    "description": "Position Information Harrington Street Public School was established in 1962 and is located on Darug land in the suburb of Cabramatta West and part of the Fairfield Network. The school caters for a large and diverse student population of 806 students across Preschool to Year 6 wi",
+    "distance_km": 21.7,
+    "drive_hours": 0.3,
+    "sponsorship": "unknown",
+    "posted": "2026-12-02",
+    "last_seen": "2026-12-02",
+    "profile_id": "sydney",
+    "profile_label": "Sydney · Schofields",
+    "date_added": "2026-12-02"
+  },
+  "sydney|adzuna:5958345177": {
+    "uid": "adzuna:5958345177",
+    "source": "Adzuna (AU)",
+    "title": "Room Leader",
+    "company": "Guardian Childcare & Education",
+    "location": "Burwood, Burwood Area",
+    "url": "https://www.adzuna.com.au/details/5958345177?utm_medium=api&utm_source=42100c80",
+    "description": "Bring learning to life. Inspire young minds. Support every child to thrive with Guardian Burwood. We believe every child has their own strengths, interests and potential – and great teachers take the time to understand what makes each child unique. As an Early Childhood Teacher, ",
+    "distance_km": 28.4,
+    "drive_hours": 0.4,
+    "sponsorship": "unknown",
+    "posted": "2026-11-09",
+    "last_seen": "2026-12-02",
+    "profile_id": "sydney",
+    "profile_label": "Sydney · Schofields",
+    "date_added": "2026-12-02"
+  },
+  "sydney|adzuna:5973911281": {
+    "uid": "adzuna:5973911281",
+    "source": "Adzuna (AU)",
+    "title": "Director | KU Castlecrag Preschool",
+    "company": "KU Children’s Services",
+    "location": "Castlecrag, Willoughby Area",
+    "url": "https://www.adzuna.com.au/details/5973911281?utm_medium=api&utm_source=42100c80",
+    "description": "Description Since 1895, KU has been and proudly remains a not-for-profit organisation. KU is our place, where we all belong: a safe, calm community of children, families and educators. About The Role Commencing in Term 1 2027, this is an exciting opportunity for an experienced, E",
+    "distance_km": 32.9,
+    "drive_hours": 0.5,
+    "sponsorship": "unknown",
+    "posted": "2026-11-21",
+    "last_seen": "2026-12-02",
+    "profile_id": "sydney",
+    "profile_label": "Sydney · Schofields",
+    "date_added": "2026-12-02"
+  },
+  "sydney|adzuna:5984072163": {
+    "uid": "adzuna:5984072163",
+    "source": "Adzuna (AU)",
+    "title": "Casual Educators | Certificate III",
+    "company": "Save Our Service Casual Recruitment Agency",
+    "location": "Sydney CBD, Sydney",
+    "url": "https://www.adzuna.com.au/details/5984072163?utm_medium=api&utm_source=42100c80",
+    "description": "About Us At SOS, we are committed to promoting diversity, equity, and inclusion within the early childhood education sector. We embrace an Inclusive Employment Philosophy and recognise the valuable contributions educators from diverse backgrounds bring to our team. Our focus is o",
+    "distance_km": 35.3,
+    "drive_hours": 0.5,
+    "sponsorship": "unknown",
+    "posted": "2026-12-01",
+    "last_seen": "2026-12-02",
+    "profile_id": "sydney",
+    "profile_label": "Sydney · Schofields",
+    "date_added": "2026-12-02"
+  },
+  "sydney|adzuna:5985658805": {
+    "uid": "adzuna:5985658805",
+    "source": "Adzuna (AU)",
+    "title": "Certificate III Early Childhood Educator",
+    "company": "Camperdown Sunshine Kids",
+    "location": "Sydney, Sydney Region",
+    "url": "https://www.adzuna.com.au/details/5985658805?utm_medium=api&utm_source=42100c80",
+    "description": "Job Details Certificate III Early Childhood Educator About the Centre Sunshine Kids has been providing care to families in Sydney’s inner west for 19 years since 2007. Our passionate team members educate and care for 103 children per day in our converted warehouse space. We take ",
+    "distance_km": 36.2,
+    "drive_hours": 0.6,
+    "sponsorship": "unknown",
+    "posted": "2026-12-02",
+    "last_seen": "2026-12-02",
+    "profile_id": "sydney",
+    "profile_label": "Sydney · Schofields",
+    "date_added": "2026-12-02"
+  },
+  "sydney|adzuna:5985659594": {
+    "uid": "adzuna:5985659594",
+    "source": "Adzuna (AU)",
+    "title": "Early Childhood Educator, Spilstead Therapeutic Preschool",
+    "company": "NSW Health Northern Sydney Local Health District",
+    "location": "Sydney, Sydney Region",
+    "url": "https://www.adzuna.com.au/details/5985659594?utm_medium=api&utm_source=42100c80",
+    "description": "Job Details About the company Early Childhood Educator, Spilstead Therapeutic Preschool Early Childhood Educator Dalwood Spilstead Therapeutic Preschool An opportunity to join a dynamic multidisciplinary team working in tertiary care with vulnerable families and children at risk ",
+    "distance_km": 36.2,
+    "drive_hours": 0.6,
+    "sponsorship": "unknown",
+    "posted": "2026-12-02",
+    "last_seen": "2026-12-02",
+    "profile_id": "sydney",
+    "profile_label": "Sydney · Schofields",
+    "date_added": "2026-12-02"
+  },
+  "sydney|adzuna:5985658800": {
+    "uid": "adzuna:5985658800",
+    "source": "Adzuna (AU)",
+    "title": "Diploma Early Childhood Educator or ECT - Full Time Room Leader Role",
+    "company": "Sunshine Kids",
+    "location": "Sydney, Sydney Region",
+    "url": "https://www.adzuna.com.au/details/5985658800?utm_medium=api&utm_source=42100c80",
+    "description": "Job Details Diploma Early Childhood Educator or ECT - Full Time Room Leader Role About the Centre Sunshine Kids has been providing care to families in Sydney’s inner west for 16 years. Our passionate team members educate and care for 103 children per day in our converted warehous",
+    "distance_km": 36.2,
+    "drive_hours": 0.6,
+    "sponsorship": "unknown",
+    "posted": "2026-12-02",
+    "last_seen": "2026-12-02",
+    "profile_id": "sydney",
+    "profile_label": "Sydney · Schofields",
+    "date_added": "2026-12-02"
+  },
+  "sydney|adzuna:5984801261": {
+    "uid": "adzuna:5984801261",
+    "source": "Adzuna (AU)",
+    "title": "Centre Director | Rockdale | Up to $125K  Super",
+    "company": "Earlyhood Executive",
+    "location": "Sydney, Sydney Region",
+    "url": "https://www.adzuna.com.au/details/5984801261?utm_medium=api&utm_source=42100c80",
+    "description": "Earlyhood Executive is seeking an experienced and passionate Centre Director to lead a 90-place early learning centre located in Rockdale, Southern Sydney. This is an exciting opportunity to join a growing, privately owned organisation where you can make a genuine impact, build a",
+    "distance_km": 36.2,
+    "drive_hours": 0.6,
+    "sponsorship": "unknown",
+    "posted": "2026-12-02",
+    "last_seen": "2026-12-02",
+    "profile_id": "sydney",
+    "profile_label": "Sydney · Schofields",
+    "date_added": "2026-12-02"
+  },
+  "sydney|adzuna:5985668136": {
+    "uid": "adzuna:5985668136",
+    "source": "Adzuna (AU)",
+    "title": "Early Childhood Teacher",
+    "company": "St Jude's Early Learning",
+    "location": "Sydney, Sydney Region",
+    "url": "https://www.adzuna.com.au/details/5985668136?utm_medium=api&utm_source=42100c80",
+    "description": "Job Details Early Childhood Teacher St Jude’s Early Learning is a not-for-profit early childhood education centre located in the heart of Randwick, conveniently close to public transport. We are seeking a passionate, dedicated and enthusiastic Early Childhood Teacher (ECT) to joi",
+    "distance_km": 36.2,
+    "drive_hours": 0.6,
+    "sponsorship": "unknown",
+    "posted": "2026-12-02",
+    "last_seen": "2026-12-02",
+    "profile_id": "sydney",
+    "profile_label": "Sydney · Schofields",
+    "date_added": "2026-12-02"
+  },
+  "sydney|adzuna:5985658601": {
+    "uid": "adzuna:5985658601",
+    "source": "Adzuna (AU)",
+    "title": "Trainee, Certificate III &amp; Diploma Educators",
+    "company": "Ruse Preschool",
+    "location": "Sydney, Sydney Region",
+    "url": "https://www.adzuna.com.au/details/5985658601?utm_medium=api&utm_source=42100c80",
+    "description": "Job Details Trainee, Certificate III & Diploma Educators WE’RE HIRING! JOIN THE RUSE PRESCHOOL TEAM! Are you passionate about little people, big imaginations and making a difference every single day? Ruse Preschool is looking for a Trainee, Certificate III or Diploma Qualified Ed",
+    "distance_km": 36.2,
+    "drive_hours": 0.6,
+    "sponsorship": "unknown",
+    "posted": "2026-12-02",
+    "last_seen": "2026-12-02",
+    "profile_id": "sydney",
+    "profile_label": "Sydney · Schofields",
+    "date_added": "2026-12-02"
+  },
+  "sydney|adzuna:5984800080": {
+    "uid": "adzuna:5984800080",
+    "source": "Adzuna (AU)",
+    "title": "Accounts Receivable Lead - 12m Mat Leave Contract",
+    "company": "Montessori Academy Pty Ltd",
+    "location": "Summer Hill, Ashfield Area",
+    "url": "https://www.adzuna.com.au/details/5984800080?utm_medium=api&utm_source=42100c80",
+    "description": "Montessori Academy | Summer Hill, NSW | 12-Month Contract Are you an experienced accounts receivable professional ready to lead a team and take ownership of a busy AR function? Montessori Academy is seeking an Accounts Receivable Lead to oversee our accounts receivable operations",
+    "distance_km": 71.4,
+    "drive_hours": 1.1,
+    "sponsorship": "unknown",
+    "posted": "2026-12-02",
+    "last_seen": "2026-12-02",
+    "profile_id": "sydney",
+    "profile_label": "Sydney · Schofields",
+    "date_added": "2026-12-02"
+  },
+  "sydney|adzuna:5963353029": {
+    "uid": "adzuna:5963353029",
+    "source": "Adzuna (AU)",
+    "title": "Passionate ALLIED HEALTH ASSISTANT Wanting to Make a Difference - Childcare Educators/Disability Support Workers Welcome",
+    "company": "Succeed Healthcare Solutions Pty Ltd",
+    "location": "Pampoolah, Greater Taree Area",
+    "url": "https://www.adzuna.com.au/details/5963353029?utm_medium=api&utm_source=42100c80",
+    "description": "This role offers a supported entry into private practice, allowing you to learn the ropes so you end up loving private practice as much as we do. You will spend your work time with a team of like-minded individuals, all banding together to make a difference, as well as working in",
+    "distance_km": 248.7,
+    "drive_hours": 3.8,
+    "sponsorship": "unknown",
+    "posted": "2026-11-13",
+    "last_seen": "2026-12-02",
+    "profile_id": "sydney",
+    "profile_label": "Sydney · Schofields",
+    "date_added": "2026-12-02"
+  },
+  "sydney|adzuna:5984673922": {
+    "uid": "adzuna:5984673922",
+    "source": "Adzuna (AU)",
+    "title": "Casual OOSH Educators Dubbo",
+    "company": "MMZ Services",
+    "location": "Bunglegumbie, Dubbo Area",
+    "url": "https://www.adzuna.com.au/details/5984673922?utm_medium=api&utm_source=42100c80",
+    "description": "About Us: At SOS, we are dedicated to promoting diversity, equity, and inclusion within the out-of-school hours (OOSH) care sector. We embrace an Inclusive Employment Philosophy, recognising the valuable contributions that individuals from diverse backgrounds bring to our team. O",
+    "distance_km": 265.8,
+    "drive_hours": 4.1,
+    "sponsorship": "unknown",
+    "posted": "2026-12-02",
+    "last_seen": "2026-12-02",
+    "profile_id": "sydney",
+    "profile_label": "Sydney · Schofields",
+    "date_added": "2026-12-02"
   }
 }
