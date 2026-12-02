@@ -27,6 +27,17 @@
   #login .right{flex:1;padding-left:46px;max-width:430px}
   .panel{display:flex;flex-direction:column;align-items:center;gap:2px}
   .tile{display:flex;flex-direction:column;align-items:center;gap:12px;padding:10px;border-radius:7px;cursor:default}
+  #users{display:flex;flex-direction:column;gap:6px;width:min(340px,90vw)}
+  #users.multi .tile{flex-direction:row;align-items:flex-start;gap:14px;padding:9px 12px;cursor:pointer;
+    border:1px solid transparent;opacity:.85}
+  #users.multi .tile:hover{opacity:1;background:rgba(255,255,255,.08)}
+  #users.multi .tile.on{opacity:1;cursor:default;border-color:rgba(255,255,255,.35);
+    background:linear-gradient(90deg,rgba(14,60,170,.85),rgba(14,60,170,0))}
+  #users.multi .who{font-size:19px;margin-top:6px}
+  #users.multi .pwwrap{justify-content:flex-start;margin-top:8px}
+  .tile .side{display:flex;flex-direction:column;align-items:center}
+  #users.multi .tile .side{align-items:flex-start}
+  img.avatar{object-fit:cover;background:#fff}
   .avatar{width:74px;height:74px;border-radius:9px;flex:none;border:2px solid #fff;
     background:conic-gradient(from 200deg,#ff9a5a,#ffd25a,#7ad1ff,#9b8cff,#ff9a5a);
     box-shadow:0 2px 6px rgba(0,0,0,.35)}
@@ -60,6 +71,22 @@
   .icon{width:88px;padding:8px 6px 9px;border-radius:4px;text-align:center;cursor:pointer;
     user-select:none;border:1px solid transparent}
   .icon .glyph{font-size:38px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+  .icon .glyph img{width:44px;height:44px;display:block;margin:0 auto}
+  .win .bar .icn img,.task .ti img{width:16px;height:16px;display:block}
+  .win .body iframe.web{background:#0b0f17}
+  #startmenu{position:absolute;left:0;bottom:34px;z-index:9001;width:250px;border-radius:8px 8px 0 0;overflow:hidden;
+    background:#fff;box-shadow:2px -2px 12px rgba(0,0,0,.45);border:1px solid #0831d9}
+  #startmenu .sm-top{display:flex;align-items:center;gap:10px;padding:8px 10px;color:#fff;font:700 15px Tahoma,sans-serif;
+    background:linear-gradient(180deg,#1868ce,#0e60cb 60%,#3f8ae8);text-shadow:0 1px 2px rgba(0,0,0,.4)}
+  #startmenu .sm-top .avatar{width:42px;height:42px;border-width:2px}
+  #startmenu .sm-mid{min-height:70px;padding:8px 0;color:#10254a;font:12px Tahoma,sans-serif}
+  #startmenu .sm-mid button{all:unset;display:flex;align-items:center;gap:8px;width:calc(100% - 20px);padding:6px 10px;cursor:pointer}
+  #startmenu .sm-mid button:hover{background:#316ac5;color:#fff}
+  #startmenu .sm-mid button img,#startmenu .sm-mid button span.e{width:24px;height:24px;font-size:20px;text-align:center}
+  #startmenu .sm-bot{display:flex;justify-content:flex-end;gap:6px;padding:6px 8px;background:linear-gradient(180deg,#4282d6,#3b75c9)}
+  #startmenu .sm-bot button{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;color:#fff;font:12px Tahoma,sans-serif;padding:3px 6px}
+  #startmenu .sm-bot button i{width:22px;height:22px;border-radius:4px;display:grid;place-items:center;font-style:normal;
+    background:linear-gradient(180deg,#f7b733,#e07b16);border:1px solid #fff}
   .icon .lbl{margin-top:5px;font-size:12px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9);line-height:1.2}
   .icon.sel{background:rgba(49,106,197,.45);border:1px dotted rgba(255,255,255,.7)}
   .icon:focus-visible{outline:2px solid #ffd25a}
@@ -118,18 +145,18 @@
   <div class="topline"></div>
   <div class="stage">
     <div class="panel">
-      <div class="tile"><span class="avatar" aria-hidden="true"></span><span class="who">Educator</span></div>
-      <form class="pwwrap" id="pwform">
-        <input type="password" id="pw" aria-label="Password" autocomplete="off" autofocus>
-        <button class="go" type="submit" title="Log in" aria-label="Log in">&#10148;</button>
-      </form>
-      <div class="hint" id="hint">To begin, type your password</div>
+      <div id="users"></div>
+      <div class="hint" id="hint">To begin, click your user name</div>
     </div>
+    <form class="pwwrap" id="pwform" hidden>
+      <input type="password" id="pw" aria-label="Password" autocomplete="off">
+      <button class="go" type="submit" title="Log in" aria-label="Log in">&#10148;</button>
+    </form>
   </div>
   <div class="botline"></div>
   <div class="foot">
     <span class="power"><i>&#9211;</i> Turn off computer</span>
-    <span>build 2026-12-01</span>
+    <span>build 2026-12-02</span>
   </div>
 </div>
 
@@ -152,31 +179,81 @@
 </div>
 
 <script>
-const PWHASH="ceda087c";
-const PROJECTS=[{"id": "jobs", "name": "Early Educator Jobs", "icon": "🍎", "kind": "board"}, {"id": "readme", "name": "Read Me", "icon": "📄", "kind": "note", "note": "Welcome to the desktop.\n\nDouble-click a project icon to open it.\n\n“Early Educator Jobs” is a live board that refreshes every morning."}];
+const USERS=[{"name": "Educator", "pwhash": "ceda087c", "avatar": "", "projects": [{"id": "jobs", "name": "Early Educator Jobs", "icon": "🍎", "kind": "board"}, {"id": "readme", "name": "Read Me", "icon": "📄", "kind": "note", "note": "Welcome to the desktop.\n\nDouble-click a project icon to open it.\n\n“Early Educator Jobs” is a live board that refreshes every morning."}]}, {"name": "Gaben", "pwhash": "53356090", "avatar": "xp/soccer.svg", "projects": [{"id": "csgo", "name": "CS:GO", "icon": "xp/csgo.svg", "kind": "web", "target": "https://stats.weezy.world/"}]}];   // [{name, pwhash, avatar, projects:[...]}]
+let USER=null, PROJECTS=[];
 function fnv1a(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return("0000000"+h.toString(16)).slice(-8);}
 const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const isImg=s=>/^(https?:|data:image)|\.(svg|png|jpe?g|gif|ico|webp)$/i.test(s||"");
+const ico=s=>isImg(s)?'<img src="'+esc(s)+'" alt="" draggable="false">':esc(s||"📁");
+const avatarHTML=(u,cls)=>u.avatar?'<img class="avatar '+(cls||"")+'" src="'+esc(u.avatar)+'" alt="" draggable="false">':'<span class="avatar '+(cls||"")+'" aria-hidden="true"></span>';
 
 /* ---- login ---- */
 const login=document.getElementById("login"), desktop=document.getElementById("desktop");
-function unlock(){ login.style.display="none"; desktop.hidden=false; try{sessionStorage.setItem("xp_unlocked","1");}catch(e){} buildDesktop(); startClock(); }
-document.getElementById("pwform").addEventListener("submit",e=>{
+const form=document.getElementById("pwform"), hint=document.getElementById("hint"), usersBox=document.getElementById("users");
+let picked=null;
+function pickUser(i){
+  picked=i; const tiles=usersBox.querySelectorAll(".tile");
+  tiles.forEach((t,j)=>t.classList.toggle("on",j===i));
+  tiles[i].querySelector(".side").appendChild(form); form.hidden=false;
+  hint.textContent="Type your password"; hint.classList.remove("err");
+  const pw=document.getElementById("pw"); pw.value=""; pw.focus();
+}
+USERS.forEach((u,i)=>{
+  const t=document.createElement("div"); t.className="tile"; t.tabIndex=0;
+  t.innerHTML=avatarHTML(u)+'<div class="side"><span class="who">'+esc(u.name)+'</span></div>';
+  t.addEventListener("click",e=>{ if(picked!==i && !e.target.closest("form")) pickUser(i); });
+  t.addEventListener("keydown",e=>{ if(e.key==="Enter" && picked!==i){ e.preventDefault(); pickUser(i); } });
+  usersBox.appendChild(t);
+});
+usersBox.classList.toggle("multi",USERS.length>1);
+if(USERS.length===1) pickUser(0);
+function unlock(i){
+  USER=USERS[i]; PROJECTS=USER.projects||[];
+  login.style.display="none"; desktop.hidden=false;
+  try{sessionStorage.setItem("xp_user",USER.name);}catch(e){}
+  buildDesktop(); startClock();
+}
+function logOff(){
+  document.getElementById("windows").innerHTML=""; document.getElementById("tasks").innerHTML="";
+  closeStart(); try{sessionStorage.removeItem("xp_user");sessionStorage.removeItem("xp_unlocked");}catch(e){}
+  desktop.hidden=true; login.style.display=""; USER=null;
+  if(USERS.length>1){ picked=null; form.hidden=true; usersBox.querySelectorAll(".tile").forEach(t=>t.classList.remove("on"));
+    hint.textContent="To begin, click your user name"; hint.classList.remove("err"); } else pickUser(0);
+}
+form.addEventListener("submit",e=>{
   e.preventDefault();
   const v=document.getElementById("pw").value;
-  if(fnv1a(v)===PWHASH){ unlock(); }
-  else{ const h=document.getElementById("hint"); h.textContent="That password is incorrect."; h.classList.add("err");
-    const t=document.querySelector(".tile"); t.classList.remove("shake"); void t.offsetWidth; t.classList.add("shake");
+  if(picked!==null && fnv1a(v)===USERS[picked].pwhash){ unlock(picked); }
+  else{ hint.textContent="That password is incorrect."; hint.classList.add("err");
+    const t=usersBox.querySelectorAll(".tile")[picked||0]; t.classList.remove("shake"); void t.offsetWidth; t.classList.add("shake");
     document.getElementById("pw").value=""; }
 });
-try{ if(sessionStorage.getItem("xp_unlocked")==="1"){ unlock(); } }catch(e){}
+try{
+  const n=sessionStorage.getItem("xp_user"), i=USERS.findIndex(u=>u.name===n);
+  if(i>=0) unlock(i); else if(sessionStorage.getItem("xp_unlocked")==="1") unlock(0);
+}catch(e){}
+
+/* ---- start menu (user + log off) ---- */
+function closeStart(){ const m=document.getElementById("startmenu"); if(m) m.remove(); }
+document.getElementById("startbtn").addEventListener("click",e=>{
+  e.stopPropagation(); if(document.getElementById("startmenu")) return closeStart();
+  const m=document.createElement("div"); m.id="startmenu";
+  m.innerHTML='<div class="sm-top">'+avatarHTML(USER)+esc(USER.name)+'</div><div class="sm-mid">'+
+    PROJECTS.map((p,i)=>'<button data-i="'+i+'">'+(isImg(p.icon)?ico(p.icon):'<span class="e">'+esc(p.icon||"📁")+'</span>')+esc(p.name)+'</button>').join("")+
+    '</div><div class="sm-bot"><button data-off><i>&#9211;</i>Log Off</button></div>';
+  m.addEventListener("click",ev=>{ ev.stopPropagation(); const b=ev.target.closest("[data-i]");
+    if(b){ closeStart(); openProject(PROJECTS[+b.dataset.i]); } else if(ev.target.closest("[data-off]")) logOff(); });
+  desktop.appendChild(m);
+});
+document.addEventListener("click",closeStart);
 
 /* ---- desktop icons ---- */
 function buildDesktop(){
-  const box=document.getElementById("icons"); if(box.dataset.done) return; box.dataset.done="1";
+  const box=document.getElementById("icons"); box.innerHTML="";
   let last=0,lastEl=null;
   PROJECTS.forEach(p=>{
     const el=document.createElement("div"); el.className="icon"; el.tabIndex=0;
-    el.innerHTML='<div class="glyph">'+esc(p.icon||"📁")+'</div><div class="lbl">'+esc(p.name)+'</div>';
+    el.innerHTML='<div class="glyph">'+ico(p.icon)+'</div><div class="lbl">'+esc(p.name)+'</div>';
     el.addEventListener("click",()=>{
       document.querySelectorAll(".icon").forEach(i=>i.classList.remove("sel")); el.classList.add("sel");
       const now=Date.now(); if(lastEl===el && now-last<450){ openProject(p); } last=now; lastEl=el;
@@ -199,7 +276,7 @@ function closeWin(win){ const t=document.querySelector('.task[data-pid="'+win.da
 
 function makeTask(p,win){
   const t=document.createElement("button"); t.type="button"; t.className="task"; t.dataset.pid=p.id;
-  t.innerHTML='<span class="ti">'+esc(p.icon||"📁")+'</span><span class="tt">'+esc(p.name)+'</span>';
+  t.innerHTML='<span class="ti">'+ico(p.icon)+'</span><span class="tt">'+esc(p.name)+'</span>';
   t.addEventListener("click",()=>{
     if(win.dataset.min==="1") focusWin(win);       // restore a minimised window
     else if(activeWin===win) minimize(win);        // active window -> minimise
@@ -217,10 +294,12 @@ function openProject(p){
   let bodyHTML;
   if(p.kind==="board"){ bodyHTML='<iframe src="board.html" title="'+esc(p.name)+'" loading="lazy"></iframe>'; }
   else if(p.kind==="note"){ bodyHTML='<div class="note">'+esc(p.note||"")+'</div>'; }
+  else if(p.kind==="web"){ bodyHTML='<iframe class="web" src="'+esc(p.target||"about:blank")+'" title="'+esc(p.name)+'" allow="fullscreen; clipboard-write"></iframe>'; }
   else if(p.kind==="link"){ bodyHTML='<div class="linkpanel"><div>'+esc(p.name)+'</div><a href="'+esc(p.target||"#")+'" target="_blank" rel="noopener">Open in new tab ↗</a></div>'; }
   else { bodyHTML='<div class="note">Nothing here yet.</div>'; }
   win.innerHTML=
-    '<div class="bar"><span class="icn">'+esc(p.icon||"📁")+'</span><span class="t">'+esc(p.name)+'</span>'+
+    '<div class="bar"><span class="icn">'+ico(p.icon)+'</span><span class="t">'+esc(p.name)+'</span>'+
+    (p.kind==="web"?'<button class="ctrl ext" title="Open in new tab" aria-label="Open in new tab">↗</button>':'')+
     '<button class="ctrl min" title="Minimize" aria-label="Minimize">_</button>'+
     '<button class="ctrl max" title="Maximize" aria-label="Maximize">▢</button>'+
     '<button class="ctrl x" title="Close" aria-label="Close">✕</button></div>'+
@@ -231,6 +310,8 @@ function openProject(p){
   win.querySelector(".x").addEventListener("click",e=>{e.stopPropagation();closeWin(win);});
   win.querySelector(".max").addEventListener("click",e=>{e.stopPropagation();win.classList.toggle("max");});
   win.querySelector(".min").addEventListener("click",e=>{e.stopPropagation();minimize(win);});
+  const ext=win.querySelector(".ext"); if(ext) ext.addEventListener("click",e=>{e.stopPropagation();window.open(p.target,"_blank","noopener");});
+  if(p.kind==="web" && (p.maximized || window.innerWidth<700)) win.classList.add("max");
   win.addEventListener("mousedown",()=>focusWin(win));
   dragify(win);
 }

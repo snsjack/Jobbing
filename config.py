@@ -108,6 +108,14 @@ PROJECTS = [
     # {"id":"site","name":"Portfolio","icon":"🌐","kind":"link","target":"https://example.com"},
 ]
 
+# More login tiles on the welcome screen, each with its own desktop. Give "pwhash" = fnv1a of the password
+# (this repo is public, so never the password itself):  python -c "from job_finder import _fnv1a; print(_fnv1a('...'))"
+# Icons/avatars: an emoji or an image in docs/ (e.g. "xp/csgo.svg"). Kinds: board, note, link, web (a site in a window).
+EXTRA_USERS = [
+    {"name": "Gaben", "pwhash": "53356090", "avatar": "xp/soccer.svg",
+     "projects": [{"id": "csgo", "name": "CS:GO", "icon": "xp/csgo.svg", "kind": "web", "target": "https://stats.weezy.world/"}]},
+]
+
 # ===========================================================================
 #  EMAIL (optional alternative to the webpage)
 # ===========================================================================
