@@ -2,8 +2,9 @@
    - The pixel art (the early-access message, the logo, the cart bag) is rebuilt from the clean originals in two layers:
      a low-res core that never moves (so the text stays readable), and big soft pixels around its outside edge. Only the
      edge pixels breathe: each one slowly grows and shrinks and drifts a little, on its own uneven beat.
-   - The art drifts gently with the phone's tilt (gyro); on a computer, gently with the mouse. The edge pixels trail it
-     a little, like they're floating.
+   - The art stays put and turns on the spot with the phone's tilt (gyro), on a computer gently with the mouse, like an
+     object twisted in your hand: it tilts in perspective and slowly shows its pixel-stepped side. The edge pixels float
+     just in front of it.
    - A faint dust of ink drifts slowly about. The cart drawer gets the same pixel look.
    Reduced-motion: everything is drawn once, still. */
 (function () {
@@ -18,7 +19,7 @@
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 
   /* ---------- tilt / mouse -> a gentle drift ---------- */
-  var tilt = { x: 0, y: 0, src: null, g0: null }, drift = { x: 0, y: 0, hx: 0, hy: 0 };
+  var tilt = { x: 0, y: 0, src: null, g0: null }, drift = { ry: 0, rx: 0 };
   addEventListener("deviceorientation", function (e) {
     if (e.gamma == null || e.beta == null) return;
     if (!tilt.g0) tilt.g0 = { b: e.beta, g: e.gamma };              // however the phone is held at first = centre
@@ -37,11 +38,9 @@
   }
   addEventListener("touchend", askMotion, { passive: true }); addEventListener("click", askMotion);
   function stepDrift(dt) {
-    var max = innerWidth < 700 ? 14 : 10;                            // px: small, it's a nudge not a swing
-    var tx = tilt.x * max, ty = tilt.y * max;
-    var k1 = 1 - Math.exp(-dt * 1.4), k2 = 1 - Math.exp(-dt * .8);  // slow ease; the edge pixels slower still
-    drift.x += (tx - drift.x) * k1; drift.y += (ty - drift.y) * k1;
-    drift.hx += (tx * 1.25 - drift.hx) * k2; drift.hy += (ty * 1.25 - drift.hy) * k2;
+    // the pictures stay where they are and turn on the spot, like an object twisted in your hand
+    var max = innerWidth < 700 ? 18 : 12, k = 1 - Math.exp(-dt * 1.3);   // degrees; slow ease
+    drift.ry += (tilt.x * max - drift.ry) * k; drift.rx += (-tilt.y * max - drift.rx) * k;
   }
   // one slow, uneven breath shared by everything
   function breath(t) { return .5 + .32 * Math.sin(t * .9 + 1.3 * Math.sin(t * .23)) + .18 * Math.sin(t * 1.7 + 2 * Math.sin(t * .41)); }
@@ -78,8 +77,11 @@
       if (a > 3) cells.push({ i: i, j: j, a: a / 255, col: "rgba(" + halo.data[p] + "," + halo.data[p + 1] + "," + halo.data[p + 2] + ",",
         f: rnd(.35, 1.1), ph: rnd(0, 6.283), f2: rnd(.12, .4), ph2: rnd(0, 6.283), ph3: rnd(0, 6.283), amp: rnd(.15, .45) });
     }
+    // the picture's side (its "thickness"): the same shape in a paler ink, seen when it turns
+    var side = document.createElement("canvas"); side.width = core.width || core.naturalWidth; side.height = core.height || core.naturalHeight;
+    var sx = side.getContext("2d"); sx.drawImage(core, 0, 0); sx.globalCompositeOperation = "source-in"; sx.fillStyle = "rgb(128,122,140)"; sx.fillRect(0, 0, side.width, side.height);
     img.parentNode.insertBefore(cv, img); img.style.display = "none";
-    this.img = img; this.cv = cv; this.ctx = cv.getContext("2d"); this.o = o;
+    this.img = img; this.cv = cv; this.ctx = cv.getContext("2d"); this.o = o; this.side = side;
     this.core = core; this.cells = cells; this.hc = hc; this.hr = hr;
     this.size();
   }
@@ -92,10 +94,11 @@
   Piece.prototype.draw = function (t, still) {
     if (!this.size()) return;
     var c = this.ctx, W = this.cv.width, H = this.cv.height, cw = W / this.hc, ch = H / this.hr, b = still ? .5 : breath(t);
-    var moves = this.o.drift !== false && !still;
-    // the whole piece glides with the tilt (a plain 2D slide); the edge pixels lag a touch behind it
-    if (moves) this.cv.style.transform = "translate(" + drift.x.toFixed(2) + "px," + drift.y.toFixed(2) + "px)";
-    var lx = moves ? (drift.hx - drift.x) * DPR : 0, ly = moves ? (drift.hy - drift.y) * DPR : 0;
+    var moves = this.o.drift !== false && !still, ry = moves ? drift.ry : 0, rx = moves ? drift.rx : 0;
+    if (moves) this.cv.style.transform = "perspective(" + Math.round(Math.max(this.w, this.h) * 3) + "px) rotateY(" + ry.toFixed(2) + "deg) rotateX(" + rx.toFixed(2) + "deg)";
+    var sy = Math.sin(ry * Math.PI / 180), sxn = Math.sin(rx * Math.PI / 180);
+    // the edge pixels float a little in front of the picture, so they slide slightly against it as it turns
+    var lx = sy * (this.o.float || 10) * DPR, ly = -sxn * (this.o.float || 10) * DPR;
     c.clearRect(0, 0, W, H); c.imageSmoothingEnabled = false;
     // 1. edge pixels: slowly grow and shrink (the breathing), drift a little, never touch the art itself
     for (var k = 0; k < this.cells.length; k++) {
@@ -109,6 +112,15 @@
       var sw = Math.max(1, Math.round(cw * s)), sh = Math.max(1, Math.round(ch * s));
       c.fillStyle = p.col + Math.min(1, al).toFixed(3) + ")";
       c.fillRect(Math.round((p.i + .5 + dx) * cw - sw / 2 + lx), Math.round((p.j + .5 + dy) * ch - sh / 2 + ly), sw, sh);
+    }
+    // 2. its side, revealed as it turns: the shape stepped back in chunky pixel steps
+    if (moves) {
+      var depth = (this.o.depth || 22) * DPR, cell = Math.max(1, W / (this.core.width || this.core.naturalWidth));
+      var ox = -sy * depth, oy = sxn * depth, steps = Math.ceil(Math.max(Math.abs(ox), Math.abs(oy)) / cell);
+      for (var st = steps; st >= 1; st--) {
+        var f = st / steps;
+        c.drawImage(this.side, Math.round(ox * f / cell) * cell, Math.round(oy * f / cell) * cell, W, H);
+      }
     }
     // 2. the art: still, crisp, on top
     c.drawImage(this.core, 0, 0, W, H);
@@ -136,7 +148,7 @@
       var s = Math.max(2, Math.round(d.s * (.45 + .55 * breath(t + d.ph)) / 2) * 2);   // breathes too
       var al = d.a * (.6 + .4 * Math.sin(t * d.f + d.ph));
       lc.fillStyle = "rgba(" + INK[0] + "," + INK[1] + "," + INK[2] + "," + al.toFixed(3) + ")";
-      lc.fillRect(Math.round(d.x + drift.hx * 1.5 - s / 2), Math.round(d.y + drift.hy * 1.5 - s / 2), s, s);
+      lc.fillRect(Math.round(d.x + drift.ry * .6 - s / 2), Math.round(d.y - drift.rx * .6 - s / 2), s, s);
     }
   }
 
@@ -243,8 +255,8 @@
     };
     makeLayer();
     var base = "assets/ap/";
-    add(document.querySelector('img[alt="Early access only"]'), { core: base + "msg_core.png?v=1", halo: base + "msg_halo.png?v=1" });
-    document.querySelectorAll("img.logo").forEach(function (l) { add(l, { core: base + "logo_core.png?v=1", halo: base + "logo_halo.png?v=1" }); });
+    add(document.querySelector('img[alt="Early access only"]'), { core: base + "msg_core.png?v=1", halo: base + "msg_halo.png?v=1", depth: 22 });
+    document.querySelectorAll("img.logo").forEach(function (l) { add(l, { core: base + "logo_core.png?v=1", halo: base + "logo_halo.png?v=1", depth: 18 }); });
     add(document.querySelector('img[alt="Shopping bag"]'), { cols: 11, drift: false });
     var last = now();
     function frame() {
