@@ -75,6 +75,16 @@ display: none;
 }
 </style>
 <link href="assets/addiction-program.com/cdn/shop/t/11/assets/udesly-common.min_bf03b0.css" rel="stylesheet" type="text/css" media="all" />
+<style>
+  /* the page breathes (assets/ap/breathe.js draws the pixels) */
+  html, body { overflow-x: hidden; }
+  .ap-breathe { image-rendering: pixelated; }
+  .ap-layer { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 3; }
+  .bg-image.enter-screen { animation: ap-breathe 5.5s ease-in-out infinite; transform-origin: 50% 45%; will-change: transform; }
+  @keyframes ap-breathe { 0%, 100% { transform: scale(1.01) translate(0, 0) rotate(0deg); filter: contrast(1) brightness(1); }
+    50% { transform: scale(1.055) translate(-.5%, .4%) rotate(.25deg); filter: contrast(1.06) brightness(.98); } }
+  @media (prefers-reduced-motion: reduce) { .bg-image.enter-screen { animation: none; } }
+</style>
 
 </head>
 
@@ -169,7 +179,7 @@ class="filter-btn" style="display: none !important;"
           role="button"
           class="w-commerce-commercecartopenlink cart-button-2 w-inline-block"
         >
-       <img src="assets/cdn.shopify.com/s/files/1/0606/7938/9373/files/bag_icon_dca14770-a5d2-46c6-8f4e-f8c3c14796a0_cd116e.png" alt="Shopping bag" style="width:20px;height:20px;object-fit:contain;">
+       <img src="assets/ap/bag_pixel.png" alt="Shopping bag" style="width:24px;height:24px;object-fit:contain;image-rendering:pixelated;">
                 <div class="center-cart">
                     <div style="color: #90a1a9" class="text-block-16 w-inline-block">
                       Cart
@@ -495,5 +505,6 @@ document.addEventListener("DOMContentLoaded", function() {
 <!-- AP HIDDEN PHOTO BUTTONS END -->
 <style> body {color: #333333;} h1,h2,h3,h4,h5,h6,a {color: #333333;} </style>
 
+<script src="assets/ap/breathe.js" defer></script>
 </body>
 </html>
