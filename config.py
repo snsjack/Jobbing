@@ -114,6 +114,8 @@ PROJECTS = [
 EXTRA_USERS = [
     {"name": "Gaben", "pwhash": "53356090", "avatar": "xp/soccer.svg",
      "projects": [{"id": "csgo", "name": "CS:GO", "icon": "xp/csgo.svg", "kind": "web", "target": "https://stats.weezy.world/"}]},
+    {"name": "AP", "pwhash": "4b308049", "avatar": "xp/ap.svg",
+     "projects": [{"id": "ap", "name": "Addiction Program", "icon": "xp/ap.svg", "kind": "link", "target": "https://addiction-program.com/collections/landing"}]},
 ]
 
 # ===========================================================================
