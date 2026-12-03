@@ -55,10 +55,10 @@
     glass.x += glass.vx * dt; glass.y += glass.vy * dt;
   }
   function lensR() { return clamp(Math.min(innerWidth, innerHeight) * .16, 58, 118); }
-  function push(x, y, reach) {                                       // how far the lens shoves a point at (x, y)
+  function push(x, y, reach, str) {                                       // how far the lens shoves a point at (x, y)
     var R = lensR() * reach, dx = x - glass.x, dy = y - glass.y, d = Math.sqrt(dx * dx + dy * dy);
     if (d >= R || d < .001) return null;
-    var k = (1 - d / R); k = k * k * lensR() * .32;
+    var k = (1 - d / R); k = k * k * lensR() * (str || .32);
     return [dx / d * k, dy / d * k];
   }
 
@@ -119,7 +119,7 @@
       }
       var dx = p.ox, dy = p.oy;
       if (!still) {
-        var sh = push(rect.left + (p.i + .5) * cw, rect.top + (p.j + .5) * chh, 1.35);   // shoved by the glass
+        var sh = push(rect.left + (p.i + .5) * cw, rect.top + (p.j + .5) * chh, 1.15, .07);   // nudged by the glass (only a little, so the glass still has the art under it to bend)
         if (sh) { dx += sh[0] / cw; dy += sh[1] / chh; }
       }
       if (g && p.j >= g.j0 && p.j < g.j1) dx += g.dx;
