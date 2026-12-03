@@ -1,7 +1,7 @@
 /* The page is alive — flat, 2D, low-res.
-   - Pixel art (the early-access message, the logo, the cart bag) is redrawn as a grid of tiles. Each tile twitches on
-     its own irregular clock: it hops a block sideways or up/down, sits, snaps home, now and then drops out for a blink.
-     A band of rows sometimes slips sideways.
+   - Pixel art (the early-access message, the logo, the cart bag) is redrawn on a flat grid that breathes: rows and
+     columns swell and shrink in uneven waves and every pixel grows and shrinks in its cell. A band of rows sometimes
+     slips sideways; the odd pixel blinks out.
    - Loose pixels peel off the message and wander the page in fits and starts (bursts, pauses, sudden turns),
      hopping block to block, then find their way home. A faint dust of the same ink does the same everywhere.
    - A low-res "liquid glass" lens floats over it all: it magnifies and bends what's under it in chunky pixels, wobbles
@@ -62,7 +62,16 @@
     return [dx / d * k, dy / d * k];
   }
 
-  /* ---------- pixel art that twitches in place ---------- */
+  /* ---------- pixel art on a flat, breathing grid ----------
+     The art is cut into a grid of big pixels. The grid's columns and rows swell and shrink in uneven waves (the total
+     stays the same, so the art never leaves its spot), and each pixel also grows and shrinks inside its own cell, so the
+     whole thing breathes flat on the page, like looking at it through rippled glass blocks. Where the glass lens passes,
+     the grid's cells open up under it. Breathing is irregular: a slow swell that never quite repeats, plus the odd gasp. */
+  var gasp = 0, nextGasp = 3;
+  function stepBreath(t, dt) { if (t > nextGasp) { gasp = rnd(.35, .85); nextGasp = t + heavy(2.5, 14); } gasp *= Math.exp(-dt * 2.6); }
+  function breathAmt(t) {
+    return clamp(.5 + .3 * Math.sin(t * .83 + 1.7 * Math.sin(t * .29)) + .17 * Math.sin(t * 2.07 + 3 * Math.sin(t * .51)) + gasp, 0, 1.6);
+  }
   var breathers = [];
   function Breather(img, o) {
     var cv = document.createElement("canvas"), cs = getComputedStyle(img);
@@ -77,12 +86,14 @@
     var data = pc.getImageData(0, 0, cols, rows).data, tiles = [], t = now();
     for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) {
       var q = (j * cols + i) * 4;
-      if (data[q + 3] > 3) tiles.push({ i: i, j: j, a: data[q + 3], r: data[q], g: data[q + 1], b: data[q + 2], ox: 0, oy: 0, tx: 0, ty: 0, next: t + heavy(.1, 4), off: 0 });
+      if (data[q + 3] > 3) tiles.push({ i: i, j: j, a: data[q + 3], r: data[q], g: data[q + 1], b: data[q + 2],
+        f: rnd(.7, 2.4), ph: rnd(0, 6.283), off: 0, next: t + heavy(.5, 9) });
     }
     img.parentNode.insertBefore(cv, img); img.style.display = "none";   // swap in only once the tiles are known
     this.img = img; this.cv = cv; this.ctx = cv.getContext("2d"); this.o = o;
     this.cols = cols; this.rows = rows; this.sw = sw; this.sh = sh; this.tiles = tiles;
-    this.glitch = null; this.nextGlitch = t + rnd(1.5, 5);
+    this.ex = new Float32Array(cols + 1); this.ey = new Float32Array(rows + 1);
+    this.ph = rnd(0, 6.283); this.glitch = null; this.nextGlitch = t + rnd(1.5, 5);
     this.size();
   }
   Breather.prototype.size = function () {
@@ -91,40 +102,49 @@
     if (this.w !== w || this.h !== h) { this.w = w; this.h = h; this.cv.width = Math.round(w * DPR); this.cv.height = Math.round(h * DPR); }
     return true;
   };
+  // where the grid lines sit (0..1 across the art): uneven waves, plus cells opening up under the glass
+  function gridEdges(out, n, t, ph, wave, b, gAt, gW, gStr) {
+    var sum = 0, k;
+    for (k = 0; k < n; k++) {
+      var w = 1 + wave * b * (.55 * Math.sin(k * .41 + t * 1.13 + ph) + .3 * Math.sin(k * .17 - t * .67 + ph * 2.3) + .15 * Math.sin(k * 1.31 + t * 2.9));
+      if (gStr > 0) { var d = (k + .5 - gAt) / gW; w += gStr * Math.exp(-d * d); }
+      out[k + 1] = sum += Math.max(.12, w);
+    }
+    out[0] = 0; for (k = 1; k <= n; k++) out[k] /= sum;
+  }
   Breather.prototype.draw = function (t, dt, still) {
     if (!this.size()) return;
-    var c = this.ctx, o = this.o, W = this.cv.width, H = this.cv.height, tw = W / this.cols, th = H / this.rows;
-    var rect = this.cv.getBoundingClientRect(), cw = rect.width / this.cols, chh = rect.height / this.rows;
+    var c = this.ctx, o = this.o, W = this.cv.width, H = this.cv.height, b = still ? 0 : breathAmt(t);
+    var rect = this.cv.getBoundingClientRect(), R = lensR();
+    // how close the glass is to this piece of art (0 = far, 1 = over it)
+    var gx = 0, gy = 0, gs = 0;
+    if (!still) {
+      var ox = Math.max(rect.left - glass.x, 0, glass.x - rect.right), oy = Math.max(rect.top - glass.y, 0, glass.y - rect.bottom);
+      gs = clamp(1 - Math.sqrt(ox * ox + oy * oy) / R, 0, 1) * 2.2;
+      gx = (glass.x - rect.left) / rect.width * this.cols; gy = (glass.y - rect.top) / rect.height * this.rows;
+    }
+    gridEdges(this.ex, this.cols, t, this.ph, o.wave, b, gx, Math.max(1, R / (rect.width / this.cols) * .6), gs);
+    gridEdges(this.ey, this.rows, t * .9, this.ph + 2, o.wave, b, gy, Math.max(1, R / (rect.height / this.rows) * .6), gs);
     if (!still && t > this.nextGlitch) {                       // a band of rows slips sideways for a moment
       var j0 = Math.floor(Math.random() * this.rows);
-      this.glitch = { j0: j0, j1: j0 + 1 + Math.floor(Math.random() * Math.max(1, this.rows / 6)), dx: (Math.random() < .5 ? -1 : 1) * irand(1, 3), until: t + rnd(.06, .3) };
-      this.nextGlitch = t + heavy(.8, 7);
+      this.glitch = { j0: j0, j1: j0 + 1 + Math.floor(Math.random() * Math.max(1, this.rows / 6)), dx: (Math.random() < .5 ? -1 : 1) * irand(1, 3) / this.cols, until: t + rnd(.06, .3) };
+      this.nextGlitch = t + heavy(.8, 8);
     }
-    var g = this.glitch && t < this.glitch.until ? this.glitch : null, ease = Math.min(1, dt * 16);
+    var g = this.glitch && t < this.glitch.until ? this.glitch : null, ex = this.ex, ey = this.ey;
     c.clearRect(0, 0, W, H); c.imageSmoothingEnabled = false;
     for (var k = 0; k < this.tiles.length; k++) {
-      var p = this.tiles[k];
+      var p = this.tiles[k], s = 1;
       if (!still) {
-        if (t > p.next) {                                       // its own irregular clock
-          var roll = Math.random();
-          if (roll < .5) { p.tx = 0; p.ty = 0; }                // back home
-          else if (roll < .8) { p.tx = irand(-o.amp, o.amp); p.ty = 0; }
-          else if (roll < .95) { p.tx = 0; p.ty = irand(-o.amp, o.amp); }
-          else { p.tx = irand(-o.amp - 1, o.amp + 1); p.ty = irand(-o.amp, o.amp); }
-          p.off = Math.random() < .04 ? t + rnd(.04, .3) : 0;    // the odd blink out
-          p.next = t + heavy(.05, 4.5);
-        }
-        p.ox += (p.tx - p.ox) * ease; p.oy += (p.ty - p.oy) * ease;
+        if (t > p.next) { p.off = Math.random() < .25 ? t + rnd(.05, .35) : 0; p.next = t + heavy(.5, 12); }   // the odd blink out
         if (p.off && t < p.off) continue;
+        // each pixel grows and shrinks in its cell, on its own uneven beat
+        s = 1 + o.pulse * (.6 * Math.sin(t * p.f + p.ph) + .4 * Math.sin(t * p.f * .37 + p.ph * 1.7)) * (.35 + .65 * Math.min(1, b));
       }
-      var dx = p.ox, dy = p.oy;
-      if (!still) {
-        var sh = push(rect.left + (p.i + .5) * cw, rect.top + (p.j + .5) * chh, 1.15, .07);   // nudged by the glass (only a little, so the glass still has the art under it to bend)
-        if (sh) { dx += sh[0] / cw; dy += sh[1] / chh; }
-      }
-      if (g && p.j >= g.j0 && p.j < g.j1) dx += g.dx;
+      var x0 = ex[p.i], x1 = ex[p.i + 1], y0 = ey[p.j], y1 = ey[p.j + 1];
+      if (g && p.j >= g.j0 && p.j < g.j1) { x0 += g.dx; x1 += g.dx; }
+      var cw = (x1 - x0) * W, ch = (y1 - y0) * H, dw = cw * s, dh = ch * s;
       c.drawImage(this.img, p.i * this.sw, p.j * this.sh, this.sw, this.sh,
-        Math.round((p.i + dx) * tw), Math.round((p.j + dy) * th), Math.ceil(tw + .6), Math.ceil(th + .6));
+        Math.round(x0 * W + (cw - dw) / 2), Math.round(y0 * H + (ch - dh) / 2), Math.max(1, Math.round(dw + .6)), Math.max(1, Math.round(dh + .6)));
     }
   };
 
@@ -155,11 +175,11 @@
     var pool = br.tiles.slice().sort(function () { return Math.random() - .5; }), n = Math.min(innerWidth < 700 ? 70 : 140, pool.length);
     for (var k = 0; k < n; k++) {
       var p = pool[k];
-      wanderers.push(walker({ p: p, ox: 0, oy: 0, t0: now() + rnd(0, 12), out: rnd(4, 11), back: rnd(2.5, 5), sz: Math.random() < .7 ? 1 : 2,
+      wanderers.push(walker({ p: p, ox: 0, oy: 0, f: rnd(.8, 2.6), ph: rnd(0, 6.283), t0: now() + rnd(0, 12), out: rnd(4, 11), back: rnd(2.5, 5), sz: Math.random() < .7 ? 1 : 2,
         col: "rgba(" + p.r + "," + p.g + "," + p.b + "," }));
     }
     var nd = innerWidth < 700 ? 26 : 55;
-    for (var d = 0; d < nd; d++) dust.push(walker({ x: rnd(0, innerWidth), y: rnd(0, innerHeight), s: snap(rnd(4, 16), 2), a: rnd(.05, .3), fl: 0 }));
+    for (var d = 0; d < nd; d++) dust.push(walker({ x: rnd(0, innerWidth), y: rnd(0, innerHeight), s: snap(rnd(4, 16), 2), f: rnd(.5, 2), ph: rnd(0, 6.283), a: rnd(.05, .3), fl: 0 }));
   }
   function drawPixels(t, dt) {
     var W = innerWidth, H = innerHeight;
@@ -170,7 +190,8 @@
       if (d.x < -20) d.x = W + 10; if (d.x > W + 20) d.x = -10; if (d.y < -20) d.y = H + 10; if (d.y > H + 20) d.y = -10;
       if (t > d.fl) { d.al = d.a * (Math.random() < .2 ? .25 : rnd(.6, 1)); d.fl = t + heavy(.05, 2); }   // flickers unevenly
       lc.fillStyle = "rgba(" + INK[0] + "," + INK[1] + "," + INK[2] + "," + d.al.toFixed(3) + ")";
-      lc.fillRect(snap(d.x, d.s), snap(d.y, d.s), d.s, d.s);
+      var ds = Math.max(2, snap(d.s * (.55 + .7 * Math.abs(Math.sin(t * d.f + d.ph))), 2));   // grows and shrinks
+      lc.fillRect(snap(d.x, 2) - ds / 2, snap(d.y, 2) - ds / 2, ds, ds);
     }
     if (!home || !home.w) return;
     var r = home.cv.getBoundingClientRect(), tw = r.width / home.cols, th = r.height / home.rows, q = Math.max(2, Math.round(tw));
@@ -187,9 +208,9 @@
         x = hx + w.bx * (1 - e); y = hy + w.by * (1 - e);
         al = 1 - Math.max(0, (e - .85) / .15);
       } else { w.t0 = t + heavy(.5, 9); w.ox = w.oy = 0; w.out = rnd(4, 11); continue; }
-      var sz = q * w.sz;
+      var sz = Math.max(2, Math.round(q * w.sz * (.5 + .9 * Math.abs(Math.sin(t * w.f + w.ph)))));   // grows and shrinks
       lc.fillStyle = w.col + (w.p.a / 255 * al).toFixed(3) + ")";
-      lc.fillRect(snap(x - sz / 2, q), snap(y - sz / 2, q), sz, sz);
+      lc.fillRect(snap(x, q) - sz / 2, snap(y, q) - sz / 2, sz, sz);
     }
   }
 
@@ -280,13 +301,13 @@
       });
     }
     makeLayer();
-    add(document.querySelector('img[alt="Early access only"]'), { cols: 69, amp: 1 }, function (b) { if (!RM) seedWanderers(b); });
-    document.querySelectorAll("img.logo").forEach(function (l) { add(l, { cols: 26, amp: 1 }); });
-    add(document.querySelector('img[alt="Shopping bag"]'), { cols: 11, amp: 1 });
+    add(document.querySelector('img[alt="Early access only"]'), { cols: 69, wave: .7, pulse: .32 }, function (b) { if (!RM) seedWanderers(b); });
+    document.querySelectorAll("img.logo").forEach(function (l) { add(l, { cols: 26, wave: .55, pulse: .28 }); });
+    add(document.querySelector('img[alt="Shopping bag"]'), { cols: 11, wave: .45, pulse: .22 });
     var last = now();
     function frame() {
       var t = now(), dt = Math.min(.05, t - last); last = t;
-      stepGlass(t, dt);
+      stepGlass(t, dt); stepBreath(t, dt);
       for (var k = 0; k < breathers.length; k++) breathers[k].draw(t, dt, false);
       lc.setTransform(DPR, 0, 0, DPR, 0, 0); lc.clearRect(0, 0, innerWidth, innerHeight);
       drawPixels(t, dt);
