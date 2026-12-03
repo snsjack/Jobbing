@@ -24,7 +24,7 @@
     if (e.gamma == null || e.beta == null) return;
     if (!tilt.g0) tilt.g0 = { b: e.beta, g: e.gamma };              // however the phone is held at first = centre
     tilt.g0.b += (e.beta - tilt.g0.b) * .002; tilt.g0.g += (e.gamma - tilt.g0.g) * .002;   // and slowly re-centres
-    tilt.x = clamp((e.gamma - tilt.g0.g) / 25, -1, 1); tilt.y = clamp((e.beta - tilt.g0.b) / 25, -1, 1); tilt.src = "gyro";
+    tilt.x = clamp((e.gamma - tilt.g0.g) / 20, -1, 1); tilt.y = clamp((e.beta - tilt.g0.b) / 20, -1, 1); tilt.src = "gyro";
   });
   addEventListener("mousemove", function (e) {
     if (tilt.src === "gyro") return;
@@ -39,7 +39,7 @@
   addEventListener("touchend", askMotion, { passive: true }); addEventListener("click", askMotion);
   function stepDrift(dt) {
     // the pictures stay where they are and turn on the spot, like an object twisted in your hand
-    var max = innerWidth < 700 ? 18 : 12, k = 1 - Math.exp(-dt * 1.3);   // degrees; slow ease
+    var max = innerWidth < 700 ? 28 : 20, k = 1 - Math.exp(-dt * 4);     // degrees; quick but smooth ease
     drift.ry += (tilt.x * max - drift.ry) * k; drift.rx += (-tilt.y * max - drift.rx) * k;
   }
   // one slow, uneven breath shared by everything
@@ -75,7 +75,7 @@
     for (var j = 0; j < hr; j++) for (var i = 0; i < hc; i++) {
       var p = (j * hc + i) * 4, a = halo.data[p + 3];
       if (a > 3) cells.push({ i: i, j: j, a: a / 255, col: "rgba(" + halo.data[p] + "," + halo.data[p + 1] + "," + halo.data[p + 2] + ",",
-        f: rnd(.35, 1.1), ph: rnd(0, 6.283), f2: rnd(.12, .4), ph2: rnd(0, 6.283), ph3: rnd(0, 6.283), amp: rnd(.15, .45) });
+        f: rnd(.45, 1.4), ph: rnd(0, 6.283), f2: rnd(.2, .6), ph2: rnd(0, 6.283), ph3: rnd(0, 6.283), amp: rnd(.25, .9) });
     }
     // the picture's side (its "thickness"): the same shape in a paler ink, seen when it turns
     var side = document.createElement("canvas"); side.width = core.width || core.naturalWidth; side.height = core.height || core.naturalHeight;
@@ -105,7 +105,7 @@
       var p = this.cells[k], s = 1, dx = 0, dy = 0, al = p.a;
       if (!still) {
         var n = .6 * Math.sin(t * p.f + p.ph) + .4 * Math.sin(t * p.f * .43 + p.ph2);
-        s = clamp(.45 + .55 * b + .3 * n, .2, 1.35);
+        s = clamp(.3 + .75 * b + .4 * n, .1, 1.6);
         dx = p.amp * Math.sin(t * p.f2 + p.ph3); dy = p.amp * Math.sin(t * p.f2 * .77 + p.ph2);
         al = p.a * clamp(.75 + .35 * n, .3, 1.1);
       }
@@ -133,9 +133,9 @@
     document.body.appendChild(layer); lc = layer.getContext("2d");
     function fit() { layer.width = Math.round(innerWidth * DPR); layer.height = Math.round(innerHeight * DPR); }
     fit(); addEventListener("resize", fit);
-    var nd = innerWidth < 700 ? 22 : 45;
-    for (var d = 0; d < nd; d++) dust.push({ x: rnd(0, innerWidth), y: rnd(0, innerHeight), s: 2 * irand(2, 7), a: rnd(.04, .22),
-      f: rnd(.2, .7), ph: rnd(0, 6.283), dir: rnd(0, 6.283), spd: rnd(3, 12), turn: rnd(.05, .25) * (Math.random() < .5 ? -1 : 1) });
+    var nd = innerWidth < 700 ? 60 : 120;
+    for (var d = 0; d < nd; d++) dust.push({ x: rnd(0, innerWidth), y: rnd(0, innerHeight), s: 2 * irand(1, 7), a: rnd(.05, .28),
+      f: rnd(.3, 1), ph: rnd(0, 6.283), dir: rnd(0, 6.283), spd: rnd(5, 20), turn: rnd(.05, .25) * (Math.random() < .5 ? -1 : 1) });
   }
   function drawDust(t, dt) {
     var W = innerWidth, H = innerHeight;
@@ -255,8 +255,8 @@
     };
     makeLayer();
     var base = "assets/ap/";
-    add(document.querySelector('img[alt="Early access only"]'), { core: base + "msg_core.png?v=1", halo: base + "msg_halo.png?v=1", depth: 22 });
-    document.querySelectorAll("img.logo").forEach(function (l) { add(l, { core: base + "logo_core.png?v=1", halo: base + "logo_halo.png?v=1", depth: 18 }); });
+    add(document.querySelector('img[alt="Early access only"]'), { core: base + "msg_core.png?v=2", halo: base + "msg_halo.png?v=2", depth: 22 });
+    document.querySelectorAll("img.logo").forEach(function (l) { add(l, { core: base + "logo_core.png?v=2", halo: base + "logo_halo.png?v=2", depth: 18 }); });
     add(document.querySelector('img[alt="Shopping bag"]'), { cols: 11, drift: false });
     var last = now();
     function frame() {
