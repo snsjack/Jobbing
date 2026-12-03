@@ -20,6 +20,13 @@
       document.body.replaceChildren.apply(document.body, Array.prototype.slice.call(page.body.childNodes));
       document.body.appendChild(music);
       document.title = page.title;
+      // keep the poem readable: dark text on a transparent image, so never let a dark theme show through
+      var light = document.createElement("style");
+      light.textContent = ":root{color-scheme:only light}html,body{background:#fff !important}" +
+        ".content-container,.rich-text-block,.rich-text-block img{background:#fff !important}";
+      document.head.appendChild(light);
+      var cs = document.createElement("meta"); cs.name = "color-scheme"; cs.content = "only light";
+      document.head.appendChild(cs);
       window.scrollTo(0, 0);
       window.addEventListener("popstate", function () { window.location.reload(); }, { once: true });
     }).catch(function () { music.pause(); window.location.href = poemURL; });
