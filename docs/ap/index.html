@@ -79,7 +79,12 @@ display: none;
   /* the page breathes (assets/ap/breathe.js draws the pixels) */
   html, body { overflow-x: hidden; }
   .ap-breathe { image-rendering: pixelated; }
-  .ap-layer { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 3; }
+  .w-commerce-commercecartcontainerwrapper { background-color: rgba(34,25,47,.16) !important; background-image: repeating-conic-gradient(rgba(34,25,47,.34) 0 25%, transparent 0 50%); background-size: 6px 6px; }
+.w-commerce-commercecartheader { border-bottom: 0 !important; position: relative; }
+.w-commerce-commercecartcontainer { overflow: visible !important; }
+.ap-pixline { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 3px; image-rendering: pixelated; pointer-events: none; }
+.ap-pixedge { position: absolute; top: 0; bottom: 0; left: -15px; width: 15px; height: 100%; image-rendering: pixelated; pointer-events: none; }
+.ap-layer { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 3; }
   .bg-image.enter-screen { animation: ap-breathe 5.5s ease-in-out infinite; transform-origin: 50% 45%; will-change: transform; }
   @keyframes ap-breathe { 0%, 100% { transform: scale(1.01) translate(0, 0) rotate(0deg); filter: contrast(1) brightness(1); }
     50% { transform: scale(1.055) translate(-.5%, .4%) rotate(.25deg); filter: contrast(1.06) brightness(.98); } }
@@ -505,6 +510,6 @@ document.addEventListener("DOMContentLoaded", function() {
 <!-- AP HIDDEN PHOTO BUTTONS END -->
 <style> body {color: #333333;} h1,h2,h3,h4,h5,h6,a {color: #333333;} </style>
 
-<script src="assets/ap/breathe.js?v=6" defer></script>
+<script src="assets/ap/breathe.js?v=8" defer></script>
 </body>
 </html>

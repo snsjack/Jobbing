@@ -1,7 +1,7 @@
 /* The page is alive — flat, 2D, low-res.
-   - Pixel art (the early-access message, the logo, the cart bag) is redrawn on a flat grid that breathes: rows and
-     columns swell and shrink in uneven waves and every pixel grows and shrinks in its cell. A band of rows sometimes
-     slips sideways; the odd pixel blinks out.
+   - Pixel art (the early-access message, the logo, the cart bag, the cart drawer's text) stays still and readable;
+     only the faint haze of pixels around it breathes, on a flat grid whose rows and columns swell and shrink in uneven
+     waves while each haze pixel grows and shrinks in its cell. A band of haze sometimes slips; the odd one blinks out.
    - Loose pixels peel off the message and wander the page in fits and starts (bursts, pauses, sudden turns),
      hopping block to block, then find their way home. A faint dust of the same ink does the same everywhere.
    - A low-res "liquid glass" lens floats over it all: it magnifies and bends what's under it in chunky pixels, wobbles
@@ -81,8 +81,18 @@
     if (!img.style.height || img.style.height === "auto") { cv.style.height = "auto"; cv.style.aspectRatio = String(r); }
     if (cs.display === "inline") cv.style.display = "inline-block";
     var cols = o.cols, rows = Math.max(1, Math.round(cols / r)), sw = img.naturalWidth / cols, sh = img.naturalHeight / rows;
+    // split the art pixel by pixel: solid ink (stays perfectly still) and the faint haze around it (the only part that breathes)
+    var SOLID = o.solid || 150, k0 = Math.min(1, 1000 / Math.max(img.naturalWidth, img.naturalHeight));
+    var NW = Math.max(1, Math.round(img.naturalWidth * k0)), NH = Math.max(1, Math.round(img.naturalHeight * k0));
+    var solidC = document.createElement("canvas"), hazeC = document.createElement("canvas");
+    solidC.width = hazeC.width = NW; solidC.height = hazeC.height = NH;
+    var hx = hazeC.getContext("2d"); hx.imageSmoothingEnabled = false; hx.drawImage(img, 0, 0, NW, NH);
+    var hd = hx.getImageData(0, 0, NW, NH), sd = new ImageData(new Uint8ClampedArray(hd.data), NW, NH);
+    for (var a3 = 3; a3 < hd.data.length; a3 += 4) { if (hd.data[a3] >= SOLID) hd.data[a3] = 0; else sd.data[a3] = 0; }
+    hx.putImageData(hd, 0, 0); solidC.getContext("2d").putImageData(sd, 0, 0);
+    sw = NW / cols; sh = NH / rows;
     var probe = document.createElement("canvas"); probe.width = cols; probe.height = rows;
-    var pc = probe.getContext("2d"); pc.drawImage(img, 0, 0, cols, rows);
+    var pc = probe.getContext("2d"); pc.drawImage(hazeC, 0, 0, cols, rows);
     var data = pc.getImageData(0, 0, cols, rows).data, tiles = [], t = now();
     for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) {
       var q = (j * cols + i) * 4;
@@ -90,7 +100,7 @@
         f: rnd(.7, 2.4), ph: rnd(0, 6.283), off: 0, next: t + heavy(.5, 9) });
     }
     img.parentNode.insertBefore(cv, img); img.style.display = "none";   // swap in only once the tiles are known
-    this.img = img; this.cv = cv; this.ctx = cv.getContext("2d"); this.o = o;
+    this.img = img; this.src = hazeC; this.solid = solidC; this.cv = cv; this.ctx = cv.getContext("2d"); this.o = o;
     this.cols = cols; this.rows = rows; this.sw = sw; this.sh = sh; this.tiles = tiles;
     this.ex = new Float32Array(cols + 1); this.ey = new Float32Array(rows + 1);
     this.ph = rnd(0, 6.283); this.glitch = null; this.nextGlitch = t + rnd(1.5, 5);
@@ -132,6 +142,7 @@
     }
     var g = this.glitch && t < this.glitch.until ? this.glitch : null, ex = this.ex, ey = this.ey;
     c.clearRect(0, 0, W, H); c.imageSmoothingEnabled = false;
+    // 1. the haze around the art: breathes, swells and shrinks, blinks
     for (var k = 0; k < this.tiles.length; k++) {
       var p = this.tiles[k], s = 1;
       if (!still) {
@@ -143,9 +154,11 @@
       var x0 = ex[p.i], x1 = ex[p.i + 1], y0 = ey[p.j], y1 = ey[p.j + 1];
       if (g && p.j >= g.j0 && p.j < g.j1) { x0 += g.dx; x1 += g.dx; }
       var cw = (x1 - x0) * W, ch = (y1 - y0) * H, dw = cw * s, dh = ch * s;
-      c.drawImage(this.img, p.i * this.sw, p.j * this.sh, this.sw, this.sh,
+      c.drawImage(this.src, p.i * this.sw, p.j * this.sh, this.sw, this.sh,
         Math.round(x0 * W + (cw - dw) / 2), Math.round(y0 * H + (ch - dh) / 2), Math.max(1, Math.round(dw + .6)), Math.max(1, Math.round(dh + .6)));
     }
+    // 2. the art itself: still, crisp and readable, on top
+    c.drawImage(this.solid, 0, 0, W, H);
   };
 
   /* ---------- the fixed layer over the page: loose pixels, dust, the lens ---------- */
@@ -209,7 +222,7 @@
         al = 1 - Math.max(0, (e - .85) / .15);
       } else { w.t0 = t + heavy(.5, 9); w.ox = w.oy = 0; w.out = rnd(4, 11); continue; }
       var sz = Math.max(2, Math.round(q * w.sz * (.5 + .9 * Math.abs(Math.sin(t * w.f + w.ph)))));   // grows and shrinks
-      lc.fillStyle = w.col + (w.p.a / 255 * al).toFixed(3) + ")";
+      lc.fillStyle = w.col + (Math.min(1, w.p.a / 255 * 2.2) * al).toFixed(3) + ")";
       lc.fillRect(snap(x, q) - sz / 2, snap(y, q) - sz / 2, sz, sz);
     }
   }
@@ -287,33 +300,120 @@
     lc.drawImage(lensCv, bx0 * G, by0 * G, bw * G, bh * G);
   }
 
+  /* ---------- the cart drawer: same low-res ink look ----------
+     Its heading, "No items found." and the close X are redrawn as chunky pixel art (with the same haze) and breathe on
+     the same grid as the rest; the line under the heading and the panel's left edge are flickering pixels. */
+  function pixCanvas(cols, rows, paint, rgb) {
+    var c = document.createElement("canvas"); c.width = cols; c.height = rows;
+    var x = c.getContext("2d"); paint(x);
+    var im = x.getImageData(0, 0, cols, rows), d = im.data, solid = new Uint8Array(cols * rows), k;
+    for (k = 0; k < cols * rows; k++) solid[k] = d[k * 4 + 3] > 90 ? 1 : 0;
+    for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) {
+      k = j * cols + i; var q = k * 4;
+      d[q] = rgb[0]; d[q + 1] = rgb[1]; d[q + 2] = rgb[2];
+      if (solid[k]) { d[q + 3] = 255; continue; }
+      var near = (i > 0 && solid[k - 1]) || (i < cols - 1 && solid[k + 1]) || (j > 0 && solid[k - cols]) || (j < rows - 1 && solid[k + cols]);
+      d[q + 3] = near && Math.random() < .4 ? irand(40, 120) : Math.random() < .012 ? irand(25, 70) : 0;
+    }
+    x.putImageData(im, 0, 0); return c;
+  }
+  function pixImg(c, w, h, label) {
+    var img = new Image(); img.src = c.toDataURL(); img.alt = label || "";
+    img.style.cssText = "width:" + w + "px;height:" + h + "px;display:inline-block;vertical-align:middle;image-rendering:pixelated;";
+    return img;
+  }
+  function pixText(el, cell) {                                     // swap an element's text for a pixel-art picture of it
+    if (!el || el.dataset.apPix) return null;
+    var txt = el.textContent.trim(); if (!txt) return null;
+    el.dataset.apPix = 1;
+    var cs = getComputedStyle(el), fs = parseFloat(cs.fontSize) || 16;
+    var font = cs.fontStyle + " " + cs.fontWeight + " " + (fs / cell).toFixed(2) + "px " + cs.fontFamily;
+    var m = document.createElement("canvas").getContext("2d"); m.font = font;
+    var cols = Math.ceil(m.measureText(txt).width) + 2, rows = Math.ceil(fs * 1.3 / cell);
+    var rgb = (cs.color.match(/\d+/g) || [0, 0, 0]).slice(0, 3).map(Number);
+    var c = pixCanvas(cols, rows, function (x) { x.font = font; x.textBaseline = "middle"; x.fillStyle = "#000"; x.fillText(txt, 1, rows / 2 + .5); }, rgb);
+    var img = pixImg(c, cols * cell, rows * cell, txt);
+    el.textContent = ""; el.appendChild(img);
+    return [img, cols];
+  }
+  function pixClose(a) {
+    var svg = a && a.querySelector("svg");
+    if (!svg || a.dataset.apPix) return null; a.dataset.apPix = 1;
+    var n = 9, c = pixCanvas(n, n, function (x) { x.fillStyle = "#000"; for (var k = 1; k < n - 1; k++) { x.fillRect(k, k, 1, 1); x.fillRect(n - 1 - k, k, 1, 1); } }, [0, 0, 0]);
+    var img = pixImg(c, 18, 18, ""); svg.parentNode.replaceChild(img, svg); return [img, n];
+  }
+  var add = function () {};
+  var cart = { done: false, wrap: null, line: null, edge: null, cells: [], jag: [], next: 0 };
+  function cartTick(t) {
+    var wrap = cart.wrap || (cart.wrap = document.querySelector(".w-commerce-commercecartcontainerwrapper"));
+    if (!wrap || !wrap.getClientRects().length) return;
+    if (!cart.done) {
+      cart.done = true;
+      var o = { wave: .8, pulse: .5 };
+      [pixText(wrap.querySelector(".w-commerce-commercecartheading"), 2), pixText(wrap.querySelector(".w-commerce-commercecartemptystate > div"), 2),
+       pixClose(wrap.querySelector(".w-commerce-commercecartcloselink"))].forEach(function (r) {
+        if (r) add(r[0], { cols: r[1], wave: o.wave, pulse: o.pulse });
+      });
+      var head = wrap.querySelector(".w-commerce-commercecartheader"), cont = wrap.querySelector(".w-commerce-commercecartcontainer");
+      if (head) { cart.line = document.createElement("canvas"); cart.line.className = "ap-pixline"; cart.line.setAttribute("aria-hidden", "true"); head.appendChild(cart.line); }
+      if (cont) { cart.edge = document.createElement("canvas"); cart.edge.className = "ap-pixedge"; cart.edge.setAttribute("aria-hidden", "true"); cont.appendChild(cart.edge); }
+    }
+    if (t < cart.next) return;
+    cart.next = t + (RM ? 1e9 : heavy(.04, .6));                    // flickers on an uneven beat
+    var L = cart.line;
+    if (L && L.clientWidth) {
+      var n = Math.ceil(L.clientWidth / 3);
+      if (L.width !== n) { L.width = n; L.height = 1; cart.cells = []; }
+      var lx = L.getContext("2d"); lx.clearRect(0, 0, n, 1);
+      for (var i = 0; i < n; i++) {
+        if (cart.cells[i] == null || Math.random() < .06) cart.cells[i] = Math.random() < .12 ? rnd(.05, .35) : rnd(.75, 1);
+        lx.fillStyle = "rgba(" + INK + "," + cart.cells[i].toFixed(2) + ")"; lx.fillRect(i, 0, 1, 1);
+      }
+    }
+    var E = cart.edge;
+    if (E && E.clientHeight) {
+      var rows = Math.ceil(E.clientHeight / 3), w = 5;
+      if (E.height !== rows) { E.width = w; E.height = rows; cart.jag = []; }
+      var ex = E.getContext("2d"); ex.clearRect(0, 0, w, rows); ex.fillStyle = "#fff";
+      for (var j = 0; j < rows; j++) {
+        var jg = cart.jag[j]; if (jg == null) jg = rnd(0, 3);
+        if (Math.random() < .15) jg = clamp(jg + (Math.random() < .5 ? -1 : 1), 0, w);   // the edge creeps in and out
+        cart.jag[j] = jg;
+        var full = Math.round(jg);
+        if (full) ex.fillRect(w - full, j, full, 1);
+        if (full < w && Math.random() < .25) { ex.globalAlpha = rnd(.3, .8); ex.fillRect(w - full - 1 - irand(0, 1), j, 1, 1); ex.globalAlpha = 1; }
+      }
+    }
+  }
+
   /* ---------- start ---------- */
   function loaded(img) { return new Promise(function (res) { if (img.complete && img.naturalWidth) res(img); else { img.addEventListener("load", function () { res(img); }); img.addEventListener("error", function () { res(null); }); } }); }
   function start() {
     // Each image joins as soon as it has loaded; nothing waits on the others (the hidden menu's lazy logo never loads).
-    function add(img, o, then) {
-      if (!img || img.offsetParent === null) return;
+    add = function (img, o, then) {
+      if (!img || !img.getClientRects().length) return;
       img.loading = "eager";
       loaded(img).then(function (i) {
         if (!i) return;
         try { var b = new Breather(i, o); breathers.push(b); b.draw(now(), 0, RM); if (then) then(b); }
         catch (e) { i.style.display = ""; if (window.console) console.warn("ap:", e); }   // never leave a blank hole
       });
-    }
+    };
     makeLayer();
-    add(document.querySelector('img[alt="Early access only"]'), { cols: 69, wave: .7, pulse: .32 }, function (b) { if (!RM) seedWanderers(b); });
-    document.querySelectorAll("img.logo").forEach(function (l) { add(l, { cols: 26, wave: .55, pulse: .28 }); });
-    add(document.querySelector('img[alt="Shopping bag"]'), { cols: 11, wave: .45, pulse: .22 });
+    add(document.querySelector('img[alt="Early access only"]'), { cols: 69, wave: .9, pulse: .55 }, function (b) { if (!RM) seedWanderers(b); });
+    document.querySelectorAll("img.logo").forEach(function (l) { add(l, { cols: 26, wave: .8, pulse: .5 }); });
+    add(document.querySelector('img[alt="Shopping bag"]'), { cols: 11, wave: .6, pulse: .45 });
     var last = now();
     function frame() {
       var t = now(), dt = Math.min(.05, t - last); last = t;
       stepGlass(t, dt); stepBreath(t, dt);
       for (var k = 0; k < breathers.length; k++) breathers[k].draw(t, dt, false);
       lc.setTransform(DPR, 0, 0, DPR, 0, 0); lc.clearRect(0, 0, innerWidth, innerHeight);
-      drawPixels(t, dt);
+      drawPixels(t, dt); cartTick(t);
       try { drawGlass(t); } catch (e) { }
       requestAnimationFrame(frame);
     }
+    addEventListener("click", function () { setTimeout(function () { cartTick(now()); }, 60); setTimeout(function () { cartTick(now()); }, 400); });
     if (!RM) requestAnimationFrame(frame);
     else addEventListener("resize", function () { breathers.forEach(function (b) { b.draw(0, 0, true); }); });
   }
