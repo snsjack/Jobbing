@@ -1,7 +1,8 @@
 /* The page is alive, gently, and flat.
-   - The pixel art (the early-access message, the logo, the cart bag) is rebuilt from the clean originals in two layers:
-     a low-res core that never moves (so the text stays readable), and big soft pixels around its outside edge. Only the
-     edge pixels breathe: each one slowly grows and shrinks and drifts a little, on its own uneven beat.
+   - The pixel art (the early-access message, the logo) is the site's original low-res picture, split 1:1 into the art
+     itself (never moves, so the text stays readable) and the original's loose pixels around its outside. Only those
+     breathe: each block grows and shrinks around its true size and drifts a little, on its own uneven beat. At rest
+     it's the original, pixel for pixel. The cart bag works the same way.
    - The art stays put and turns on the spot with the phone's tilt (gyro), on a computer gently with the mouse, like an
      object twisted in your hand: it tilts in perspective and slowly shows its pixel-stepped side. The edge pixels float
      just in front of it.
@@ -59,9 +60,10 @@
     var r = img.naturalWidth / img.naturalHeight;
     if (!img.style.height || img.style.height === "auto") { cv.style.height = "auto"; cv.style.aspectRatio = String(r); }
     if (cs.display === "inline") cv.style.display = "inline-block";
-    var core, halo, hc, hr;
-    if (coreSrc) {                                                    // prebuilt layers
-      core = coreSrc; hc = haloSrc.naturalWidth; hr = haloSrc.naturalHeight; halo = gridData(haloSrc, hc, hr);
+    var core, halo, hc, hr, B = 1, extra = null;
+    if (coreSrc) {                                                    // the original picture, split 1:1: still art + its loose pixels
+      core = coreSrc; extra = haloSrc; B = o.block;
+      hc = Math.ceil(extra.naturalWidth / B); hr = Math.ceil(extra.naturalHeight / B); halo = gridData(extra, hc, hr);
     } else {                                                          // split the image itself: solid = core, faint = edge
       var cols = o.cols, rows = Math.max(1, Math.round(cols / r)), d = gridData(img, cols, rows), cd = new ImageData(cols, rows);
       halo = new ImageData(cols, rows); hc = cols; hr = rows;
@@ -74,7 +76,7 @@
     var cells = [];
     for (var j = 0; j < hr; j++) for (var i = 0; i < hc; i++) {
       var p = (j * hc + i) * 4, a = halo.data[p + 3];
-      if (a > 3) cells.push({ i: i, j: j, a: a / 255, col: "rgba(" + halo.data[p] + "," + halo.data[p + 1] + "," + halo.data[p + 2] + ",",
+      if (a > (extra ? 1 : 3)) cells.push({ i: i, j: j, a: a / 255, col: "rgba(" + halo.data[p] + "," + halo.data[p + 1] + "," + halo.data[p + 2] + ",",
         f: rnd(.45, 1.4), ph: rnd(0, 6.283), f2: rnd(.2, .6), ph2: rnd(0, 6.283), ph3: rnd(0, 6.283), amp: rnd(.25, .9) });
     }
     // the picture's side (its "thickness"): the same shape in a paler ink, seen when it turns
@@ -82,7 +84,7 @@
     var sx = side.getContext("2d"); sx.drawImage(core, 0, 0); sx.globalCompositeOperation = "source-in"; sx.fillStyle = "rgb(128,122,140)"; sx.fillRect(0, 0, side.width, side.height);
     img.parentNode.insertBefore(cv, img); img.style.display = "none";
     this.img = img; this.cv = cv; this.ctx = cv.getContext("2d"); this.o = o; this.side = side;
-    this.core = core; this.cells = cells; this.hc = hc; this.hr = hr;
+    this.core = core; this.cells = cells; this.hc = hc; this.hr = hr; this.B = B; this.extra = extra;
     this.size();
   }
   Piece.prototype.size = function () {
@@ -99,23 +101,28 @@
     var sy = Math.sin(ry * Math.PI / 180), sxn = Math.sin(rx * Math.PI / 180);
     // the edge pixels float a little in front of the picture, so they slide slightly against it as it turns
     var lx = sy * (this.o.float || 10) * DPR, ly = -sxn * (this.o.float || 10) * DPR;
-    c.clearRect(0, 0, W, H); c.imageSmoothingEnabled = false;
+    c.clearRect(0, 0, W, H);
+    var smooth = !!this.extra; c.imageSmoothingEnabled = smooth; if (smooth) c.imageSmoothingQuality = "high";
     // 1. edge pixels: slowly grow and shrink (the breathing), drift a little, never touch the art itself
     for (var k = 0; k < this.cells.length; k++) {
       var p = this.cells[k], s = 1, dx = 0, dy = 0, al = p.a;
       if (!still) {
         var n = .6 * Math.sin(t * p.f + p.ph) + .4 * Math.sin(t * p.f * .43 + p.ph2);
-        s = clamp(.3 + .75 * b + .4 * n, .1, 1.6);
+        s = clamp(1 + .5 * (b - .5) * 2 + .35 * n, .25, 1.7);   // breathes around its true size, so at rest it's 1:1
         dx = p.amp * Math.sin(t * p.f2 + p.ph3); dy = p.amp * Math.sin(t * p.f2 * .77 + p.ph2);
         al = p.a * clamp(.75 + .35 * n, .3, 1.1);
       }
       var sw = Math.max(1, Math.round(cw * s)), sh = Math.max(1, Math.round(ch * s));
-      c.fillStyle = p.col + Math.min(1, al).toFixed(3) + ")";
-      c.fillRect(Math.round((p.i + .5 + dx) * cw - sw / 2 + lx), Math.round((p.j + .5 + dy) * ch - sh / 2 + ly), sw, sh);
+      var X = Math.round((p.i + .5 + dx) * cw - sw / 2 + lx), Y = Math.round((p.j + .5 + dy) * ch - sh / 2 + ly);
+      if (this.extra) {                                                // a block of the original's own loose pixels
+        c.globalAlpha = clamp(al / p.a, 0, 1);
+        c.drawImage(this.extra, p.i * this.B, p.j * this.B, this.B, this.B, X, Y, sw, sh);
+        c.globalAlpha = 1;
+      } else { c.fillStyle = p.col + Math.min(1, al).toFixed(3) + ")"; c.fillRect(X, Y, sw, sh); }
     }
     // 2. its side, revealed as it turns: the shape stepped back in chunky pixel steps
     if (moves) {
-      var depth = (this.o.depth || 22) * DPR, cell = Math.max(1, W / (this.core.width || this.core.naturalWidth));
+      var depth = (this.o.depth || 22) * DPR, cell = Math.max(1, W * (this.extra ? this.o.block / 2 : 1) / (this.core.width || this.core.naturalWidth));
       var ox = -sy * depth, oy = sxn * depth, steps = Math.ceil(Math.max(Math.abs(ox), Math.abs(oy)) / cell);
       for (var st = steps; st >= 1; st--) {
         var f = st / steps;
@@ -255,8 +262,8 @@
     };
     makeLayer();
     var base = "assets/ap/";
-    add(document.querySelector('img[alt="Early access only"]'), { core: base + "msg_core.png?v=2", halo: base + "msg_halo.png?v=2", depth: 22 });
-    document.querySelectorAll("img.logo").forEach(function (l) { add(l, { core: base + "logo_core.png?v=2", halo: base + "logo_halo.png?v=2", depth: 18 }); });
+    add(document.querySelector('img[alt="Early access only"]'), { core: base + "msg_core.png?v=3", halo: base + "msg_extra.png?v=3", block: 18, depth: 22 });
+    document.querySelectorAll("img.logo").forEach(function (l) { add(l, { core: base + "logo_core.png?v=3", halo: base + "logo_extra.png?v=3", block: 42, depth: 18 }); });
     add(document.querySelector('img[alt="Shopping bag"]'), { cols: 11, drift: false });
     var last = now();
     function frame() {
