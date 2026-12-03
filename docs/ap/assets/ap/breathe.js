@@ -249,15 +249,16 @@
       var qx = Math.floor((gx + dx * f) / G) - sx0, qy = Math.floor((gy + dy * f) / G) - sy0;
       qx = clamp(qx, 0, sW - 1); qy = clamp(qy, 0, sH - 1);
       var si = (qy * sW + qx) * 4, oi = (cy * bw + cx) * 4;
-      var R0 = sd[si] * .86 + 36, G0 = sd[si + 1] * .86 + 36, B0 = sd[si + 2] * .86 + 38;   // a little frosted
-      if (s > .8) {                                             // flat rim: a bright edge toward the light, ink on the far side
-        var dd = Math.sqrt(dx * dx + dy * dy) || 1, lit = dx / dd * lx + dy / dd * ly;
-        var e = (s - .8) / .2;
-        if (lit > .15) { var m = Math.min(1, lit * 1.2) * (.35 + .5 * e); R0 += (255 - R0) * m; G0 += (255 - G0) * m; B0 += (255 - B0) * m; }
-        else if (lit < -.25) { var n = Math.min(1, -lit) * .3 * e; R0 += (INK[0] - R0) * n; G0 += (INK[1] - G0) * n; B0 += (INK[2] - B0) * n; }
+      var R0 = sd[si] * .95 + 8, G0 = sd[si + 1] * .95 + 8, B0 = sd[si + 2] * .95 + 10;   // barely frosted: you see through it
+      if (s > .74) {                                            // flat rim: a thin ink line all round, bright toward the light, darker away
+        var dd = Math.sqrt(dx * dx + dy * dy) || 1, lit = dx / dd * lx + dy / dd * ly, e = (s - .74) / .26;
+        var ink = s > .9 ? .3 + Math.max(0, -lit) * .35 : 0;
+        if (lit > .2 && s > .8 && s < .93) ink = 0;
+        if (ink) { R0 += (INK[0] - R0) * ink; G0 += (INK[1] - G0) * ink; B0 += (INK[2] - B0) * ink; }
+        else if (lit > .2) { var m = Math.min(1, lit) * .8 * e; R0 += (255 - R0) * m; G0 += (255 - G0) * m; B0 += (255 - B0) * m; }
       }
       var hdx = x - hx, hdy = y - hy;                           // a flat glint
-      if (hdx * hdx + hdy * hdy < R * R * .02) { R0 += (255 - R0) * .55; G0 += (255 - G0) * .55; B0 += (255 - B0) * .55; }
+      if (hdx * hdx + hdy * hdy < R * R * .012) { R0 += (255 - R0) * .8; G0 += (255 - G0) * .8; B0 += (255 - B0) * .8; }
       od[oi] = R0; od[oi + 1] = G0; od[oi + 2] = B0; od[oi + 3] = 255;
     }
     lensCtx.putImageData(out, 0, 0);
