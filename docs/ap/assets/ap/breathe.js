@@ -62,8 +62,7 @@
     if (cs.display === "inline") cv.style.display = "inline-block";
     var core, halo, hc, hr, B = 1, extra = null;
     if (coreSrc) {                                                    // the original picture, split 1:1: still art + its loose pixels
-      core = coreSrc; extra = haloSrc; B = o.block;
-      hc = Math.ceil(extra.naturalWidth / B); hr = Math.ceil(extra.naturalHeight / B); halo = gridData(extra, hc, hr);
+      core = coreSrc; extra = haloSrc;
     } else {                                                          // split the image itself: solid = core, faint = edge
       var cols = o.cols, rows = Math.max(1, Math.round(cols / r)), d = gridData(img, cols, rows), cd = new ImageData(cols, rows);
       halo = new ImageData(cols, rows); hc = cols; hr = rows;
@@ -74,7 +73,10 @@
       core = document.createElement("canvas"); core.width = cols; core.height = rows; core.getContext("2d").putImageData(cd, 0, 0);
     }
     var cells = [];
-    for (var j = 0; j < hr; j++) for (var i = 0; i < hc; i++) {
+    if (extra) (o.tilesData || []).forEach(function (q) {            // each one a whole block of the original, cut on its own edges
+      cells.push({ x: q[0], y: q[1], w: q[2], h: q[3], a: 1, f: rnd(.45, 1.4), ph: rnd(0, 6.283), f2: rnd(.2, .6), ph2: rnd(0, 6.283), ph3: rnd(0, 6.283), amp: rnd(.06, .2) });
+    });
+    else for (var j = 0; j < hr; j++) for (var i = 0; i < hc; i++) {
       var p = (j * hc + i) * 4, a = halo.data[p + 3];
       if (a > (extra ? 1 : 3)) cells.push({ i: i, j: j, a: a / 255, col: "rgba(" + halo.data[p] + "," + halo.data[p + 1] + "," + halo.data[p + 2] + ",",
         f: rnd(.45, 1.4), ph: rnd(0, 6.283), f2: rnd(.2, .6), ph2: rnd(0, 6.283), ph3: rnd(0, 6.283), amp: rnd(.25, .9) });
@@ -84,7 +86,7 @@
     var sx = side.getContext("2d"); sx.drawImage(core, 0, 0); sx.globalCompositeOperation = "source-in"; sx.fillStyle = "rgb(128,122,140)"; sx.fillRect(0, 0, side.width, side.height);
     img.parentNode.insertBefore(cv, img); img.style.display = "none";
     this.img = img; this.cv = cv; this.ctx = cv.getContext("2d"); this.o = o; this.side = side;
-    this.core = core; this.cells = cells; this.hc = hc; this.hr = hr; this.B = B; this.extra = extra;
+    this.core = core; this.cells = cells; this.hc = hc || 1; this.hr = hr || 1; this.extra = extra;
     this.size();
   }
   Piece.prototype.size = function () {
@@ -95,7 +97,8 @@
   };
   Piece.prototype.draw = function (t, still) {
     if (!this.size()) return;
-    var c = this.ctx, W = this.cv.width, H = this.cv.height, cw = W / this.hc, ch = H / this.hr, b = still ? .5 : breath(t);
+    var c = this.ctx, W = this.cv.width, H = this.cv.height, b = still ? .5 : breath(t);
+    var cw = W / this.hc, ch = H / this.hr, kx = this.extra ? W / this.extra.naturalWidth : 0, ky = this.extra ? H / this.extra.naturalHeight : 0;
     var moves = this.o.drift !== false && !still, ry = moves ? drift.ry : 0, rx = moves ? drift.rx : 0;
     if (moves) this.cv.style.transform = "perspective(" + Math.round(Math.max(this.w, this.h) * 3) + "px) rotateY(" + ry.toFixed(2) + "deg) rotateX(" + rx.toFixed(2) + "deg)";
     var sy = Math.sin(ry * Math.PI / 180), sxn = Math.sin(rx * Math.PI / 180);
@@ -112,17 +115,21 @@
         dx = p.amp * Math.sin(t * p.f2 + p.ph3); dy = p.amp * Math.sin(t * p.f2 * .77 + p.ph2);
         al = p.a * clamp(.75 + .35 * n, .3, 1.1);
       }
+      if (this.extra) {                                                // a block of the original's own loose pixels
+        if (!still) s = clamp(1 + .22 * (b - .5) * 2 + .2 * n, .6, 1.4);   // gentler: these are big blocks
+        var bw = p.w * kx, bh = p.h * ky, tw = bw * s, th = bh * s;
+        c.globalAlpha = still ? 1 : clamp(.9 + .18 * n, .6, 1);
+        c.drawImage(this.extra, p.x, p.y, p.w, p.h, (p.x + p.w / 2) * kx + dx * bw - tw / 2 + lx, (p.y + p.h / 2) * ky + dy * bh - th / 2 + ly, tw, th);
+        c.globalAlpha = 1;
+        continue;
+      }
       var sw = Math.max(1, Math.round(cw * s)), sh = Math.max(1, Math.round(ch * s));
       var X = Math.round((p.i + .5 + dx) * cw - sw / 2 + lx), Y = Math.round((p.j + .5 + dy) * ch - sh / 2 + ly);
-      if (this.extra) {                                                // a block of the original's own loose pixels
-        c.globalAlpha = clamp(al / p.a, 0, 1);
-        c.drawImage(this.extra, p.i * this.B, p.j * this.B, this.B, this.B, X, Y, sw, sh);
-        c.globalAlpha = 1;
-      } else { c.fillStyle = p.col + Math.min(1, al).toFixed(3) + ")"; c.fillRect(X, Y, sw, sh); }
+      { c.fillStyle = p.col + Math.min(1, al).toFixed(3) + ")"; c.fillRect(X, Y, sw, sh); }
     }
     // 2. its side, revealed as it turns: the shape stepped back in chunky pixel steps
     if (moves) {
-      var depth = (this.o.depth || 22) * DPR, cell = Math.max(1, W * (this.extra ? this.o.block / 2 : 1) / (this.core.width || this.core.naturalWidth));
+      var depth = (this.o.depth || 22) * DPR, cell = Math.max(1, W * (this.o.block || 1) / (this.core.width || this.core.naturalWidth));
       var ox = -sy * depth, oy = sxn * depth, steps = Math.ceil(Math.max(Math.abs(ox), Math.abs(oy)) / cell);
       for (var st = steps; st >= 1; st--) {
         var f = st / steps;
@@ -254,7 +261,9 @@
       img.loading = "eager";
       if (!img.getClientRects().length || !img.clientWidth) { setTimeout(function () { add(img, o); }, 250); return; }
       img.dataset.apOn = 1;
-      Promise.all([loaded(img), o.core ? loadImg(o.core) : null, o.halo ? loadImg(o.halo) : null]).then(function (r) {
+      var tj = o.tiles ? fetch(o.tiles).then(function (x) { return x.json(); }).catch(function () { return []; }) : null;
+      Promise.all([loaded(img), o.core ? loadImg(o.core) : null, o.halo ? loadImg(o.halo) : null, tj]).then(function (r) {
+        if (r[3]) o.tilesData = r[3];
         if (!r[0]) { delete img.dataset.apOn; return; }
         try { var p = new Piece(r[0], o, r[1], r[2]); pieces.push(p); p.draw(now(), RM); }
         catch (e) { r[0].style.display = ""; if (window.console) console.warn("ap:", e); }   // never leave a blank hole
@@ -262,8 +271,8 @@
     };
     makeLayer();
     var base = "assets/ap/";
-    add(document.querySelector('img[alt="Early access only"]'), { core: base + "msg_core.png?v=3", halo: base + "msg_extra.png?v=3", block: 18, depth: 22 });
-    document.querySelectorAll("img.logo").forEach(function (l) { add(l, { core: base + "logo_core.png?v=3", halo: base + "logo_extra.png?v=3", block: 42, depth: 18 }); });
+    add(document.querySelector('img[alt="Early access only"]'), { core: base + "msg_core.png?v=3", halo: base + "msg_extra.png?v=3", tiles: base + "msg_extra.json?v=1", block: 9, depth: 22 });
+    document.querySelectorAll("img.logo").forEach(function (l) { add(l, { core: base + "logo_core.png?v=3", halo: base + "logo_extra.png?v=3", tiles: base + "logo_extra.json?v=1", block: 21, depth: 18 }); });
     add(document.querySelector('img[alt="Shopping bag"]'), { cols: 11, drift: false });
     var last = now();
     function frame() {
