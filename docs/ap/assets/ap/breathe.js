@@ -1,8 +1,6 @@
 /* The page is alive, gently, and flat.
-   - The pixel art (the early-access message, the logo) is the site's original low-res picture, split 1:1 into the art
-     itself (never moves, so the text stays readable) and the original's loose pixels around its outside. Only those
-     breathe: each block grows and shrinks around its true size and drifts a little, on its own uneven beat. At rest
-     it's the original, pixel for pixel. The cart bag works the same way.
+   - The pixel art (the early-access message, the logo) is the site's original low-res picture, split 1:1: the
+     original's loose pixels around it stay put as a still wall behind, and the art itself sits on top of that wall.
    - The art stays put and turns on the spot with the phone's tilt (gyro), on a computer gently with the mouse, like an
      object twisted in your hand: it tilts in perspective and slowly shows its pixel-stepped side. The edge pixels float
      just in front of it.
@@ -73,7 +71,7 @@
       core = document.createElement("canvas"); core.width = cols; core.height = rows; core.getContext("2d").putImageData(cd, 0, 0);
     }
     var cells = [];
-    if (extra) (o.tilesData || []).forEach(function (q) {            // each one a whole block of the original, cut on its own edges
+    if (extra) [].forEach(function (q) {            // each one a whole block of the original, cut on its own edges
       cells.push({ x: q[0], y: q[1], w: q[2], h: q[3], a: 1, f: rnd(.45, 1.4), ph: rnd(0, 6.283), f2: rnd(.2, .6), ph2: rnd(0, 6.283), ph3: rnd(0, 6.283), amp: rnd(.06, .2) });
     });
     else for (var j = 0; j < hr; j++) for (var i = 0; i < hc; i++) {
@@ -85,6 +83,12 @@
     var side = document.createElement("canvas"); side.width = core.width || core.naturalWidth; side.height = core.height || core.naturalHeight;
     var sx = side.getContext("2d"); sx.drawImage(core, 0, 0); sx.globalCompositeOperation = "source-in"; sx.fillStyle = "rgb(128,122,140)"; sx.fillRect(0, 0, side.width, side.height);
     img.parentNode.insertBefore(cv, img); img.style.display = "none";
+    if (extra) {                                                      // the original's surrounding pixels: a still wall behind it
+      var bg = document.createElement("canvas"); bg.className = "ap-wall"; bg.setAttribute("aria-hidden", "true");
+      bg.style.cssText = "position:absolute;pointer-events:none;margin:0;image-rendering:auto;";
+      cv.parentNode.insertBefore(bg, cv); this.bg = bg; this.bgc = bg.getContext("2d");
+      if (getComputedStyle(cv).position === "static") cv.style.position = "relative";   // keeps the art painted above the wall
+    }
     this.img = img; this.cv = cv; this.ctx = cv.getContext("2d"); this.o = o; this.side = side;
     this.core = core; this.cells = cells; this.hc = hc || 1; this.hr = hr || 1; this.extra = extra;
     this.size();
@@ -92,7 +96,18 @@
   Piece.prototype.size = function () {
     var w = this.cv.clientWidth, h = this.cv.clientHeight;
     if (!w || !h) return false;
-    if (this.w !== w || this.h !== h) { this.w = w; this.h = h; this.cv.width = Math.round(w * DPR); this.cv.height = Math.round(h * DPR); }
+    if (this.w !== w || this.h !== h) { this.w = w; this.h = h; this.cv.width = Math.round(w * DPR); this.cv.height = Math.round(h * DPR); this.wallDone = false; }
+    if (this.bg) {                                                    // keep the wall exactly where the art sits, untouched by the turn
+      var L = this.cv.offsetLeft + "px", T = this.cv.offsetTop + "px";
+      if (this.bg.style.left !== L || this.bg.style.top !== T) { this.bg.style.left = L; this.bg.style.top = T; }
+      if (!this.wallDone) {
+        this.bg.style.width = w + "px"; this.bg.style.height = h + "px";
+        this.bg.width = this.cv.width; this.bg.height = this.cv.height;
+        this.bgc.imageSmoothingEnabled = true; this.bgc.imageSmoothingQuality = "high";
+        this.bgc.clearRect(0, 0, this.bg.width, this.bg.height); this.bgc.drawImage(this.extra, 0, 0, this.bg.width, this.bg.height);
+        this.wallDone = true;
+      }
+    }
     return true;
   };
   Piece.prototype.draw = function (t, still) {
@@ -115,7 +130,8 @@
         dx = p.amp * Math.sin(t * p.f2 + p.ph3); dy = p.amp * Math.sin(t * p.f2 * .77 + p.ph2);
         al = p.a * clamp(.75 + .35 * n, .3, 1.1);
       }
-      if (this.extra) {                                                // a block of the original's own loose pixels
+      if (this.extra) continue;
+      if (false) {
         if (!still) s = clamp(1 + .22 * (b - .5) * 2 + .2 * n, .6, 1.4);   // gentler: these are big blocks
         var bw = p.w * kx, bh = p.h * ky, tw = bw * s, th = bh * s;
         c.globalAlpha = still ? 1 : clamp(.9 + .18 * n, .6, 1);
