@@ -25,7 +25,6 @@
     var r = img.naturalWidth / img.naturalHeight;
     if (!img.style.height || img.style.height === "auto") { cv.style.height = "auto"; cv.style.aspectRatio = String(r); }
     if (cs.display === "inline") cv.style.display = "inline-block";
-    img.parentNode.insertBefore(cv, img); img.style.display = "none";
     var cols = o.cols, rows = Math.max(1, Math.round(cols / r)), sw = img.naturalWidth / cols, sh = img.naturalHeight / rows;
     // which tiles have any ink (skip the empty ones every frame)
     var probe = document.createElement("canvas"); probe.width = cols; probe.height = rows;
@@ -35,6 +34,7 @@
       var a = data[(j * cols + i) * 4 + 3];
       if (a > 3) tiles.push({ i: i, j: j, a: a, r: data[(j * cols + i) * 4], g: data[(j * cols + i) * 4 + 1], b: data[(j * cols + i) * 4 + 2] });
     }
+    img.parentNode.insertBefore(cv, img); img.style.display = "none";   // swap in only once the tiles are known
     this.img = img; this.cv = cv; this.ctx = cv.getContext("2d"); this.o = o;
     this.cols = cols; this.rows = rows; this.sw = sw; this.sh = sh; this.tiles = tiles;
     this.glitch = null; this.nextGlitch = now() + rnd(2, 5);
@@ -130,23 +130,27 @@
   /* ---------- start ---------- */
   function loaded(img) { return new Promise(function (res) { if (img.complete && img.naturalWidth) res(img); else { img.addEventListener("load", function () { res(img); }); img.addEventListener("error", function () { res(null); }); } }); }
   function start() {
-    var msg = document.querySelector('img[alt="Early access only"]'), logos = document.querySelectorAll("img.logo"), bag = document.querySelector('img[alt="Shopping bag"]');
-    var jobs = [];
-    if (msg) jobs.push(loaded(msg).then(function (i) { if (i) { var b = new Breather(i, { cols: 69, amp: .55, swell: .35, phase: 0 }); breathers.push(b); return b; } }));
-    logos.forEach(function (l) { jobs.push(loaded(l).then(function (i) { if (i && i.offsetParent !== null) breathers.push(new Breather(i, { cols: 26, amp: .3, swell: .2, phase: .8 })); })); });
-    if (bag) jobs.push(loaded(bag).then(function (i) { if (i) breathers.push(new Breather(i, { cols: 11, amp: .22, swell: .25, phase: 1.6 })); }));
-    Promise.all(jobs).then(function (rs) {
-      makeLayer();
-      var m = rs[0];
-      if (m && !RM) seedWanderers(m);
-      function frame() {
-        var t = now();
-        for (var k = 0; k < breathers.length; k++) breathers[k].draw(RM ? 0 : t);
-        if (!RM) { drawLayer(t); requestAnimationFrame(frame); }
-      }
-      frame();
-      if (RM) addEventListener("resize", function () { breathers.forEach(function (b) { b.draw(0); }); });
-    });
+    // Each image joins as soon as it has loaded; nothing waits on the others (the hidden menu's lazy logo never loads).
+    function add(img, o, then) {
+      if (!img || img.offsetParent === null) return;              // hidden copies (e.g. the side menu's logo) stay as they are
+      img.loading = "eager";
+      loaded(img).then(function (i) {
+        if (!i) return;
+        try { var b = new Breather(i, o); breathers.push(b); b.draw(RM ? 0 : now()); if (then) then(b); }
+        catch (e) { i.style.display = ""; if (window.console) console.warn("breathe:", e); }   // never leave a blank hole
+      });
+    }
+    makeLayer();
+    add(document.querySelector('img[alt="Early access only"]'), { cols: 69, amp: .55, swell: .35, phase: 0 }, function (b) { if (!RM) seedWanderers(b); });
+    document.querySelectorAll("img.logo").forEach(function (l) { add(l, { cols: 26, amp: .3, swell: .2, phase: .8 }); });
+    add(document.querySelector('img[alt="Shopping bag"]'), { cols: 11, amp: .22, swell: .25, phase: 1.6 });
+    function frame() {
+      var t = now();
+      for (var k = 0; k < breathers.length; k++) breathers[k].draw(t);
+      drawLayer(t); requestAnimationFrame(frame);
+    }
+    if (!RM) requestAnimationFrame(frame);
+    else addEventListener("resize", function () { breathers.forEach(function (b) { b.draw(0); }); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
